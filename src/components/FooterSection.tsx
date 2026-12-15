@@ -1,3 +1,5 @@
+"use client";
+
 import { Instagram, Linkedin } from "lucide-react";
 import AppLink from "@/components/AppLink";
 
