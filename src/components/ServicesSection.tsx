@@ -50,17 +50,25 @@ const ServiceCard = ({
     <div>
       <h3 className="text-lg sm:text-xl font-bold font-sans mb-2">{service.title}</h3>
       <p className="text-sm opacity-70 leading-relaxed mb-4 sm:mb-5">{service.desc}</p>
-      <button
-        onClick={(e) => { e.stopPropagation(); onToggle(); }}
-        className={`flex items-center gap-1.5 text-sm font-medium border rounded-full px-5 py-2 transition-colors ${
-          service.variant === "orange"
-            ? "border-accent-foreground hover:bg-accent-foreground hover:text-accent"
-            : "border-current hover:bg-foreground hover:text-primary-foreground"
-        }`}
-      >
-        <Plus size={16} className={`transition-transform duration-300 ${isExpanded ? "rotate-45" : ""}`} />
-        {isExpanded ? "Close" : "Learn More"}
-      </button>
+      <div className="flex flex-wrap items-center gap-2">
+        <button
+          onClick={(e) => { e.stopPropagation(); onToggle(); }}
+          className="flex items-center gap-1.5 rounded-full border border-accent px-5 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
+        >
+          <Plus size={16} className={`transition-transform duration-300 ${isExpanded ? "rotate-45" : ""}`} />
+          {isExpanded ? "Close" : "Learn More"}
+        </button>
+        <a
+          href={`https://wa.me/919886285028?text=${encodeURIComponent(`Hi Baraabar, I'm interested in ${service.title}.` )}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={(e) => e.stopPropagation()}
+          aria-label={`Ask Baraabar about ${service.title} on WhatsApp`}
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-accent bg-accent text-accent-foreground transition-colors hover:brightness-110"
+        >
+          <img src="/whatsapp.svg" alt="" aria-hidden="true" className="h-5 w-5 invert" />
+        </a>
+      </div>
     </div>
   </motion.div>
 );
@@ -239,10 +247,10 @@ const ServicesSection = () => {
         )}
 
         {/* Show All Services CTA */}
-        <div className="mt-10 md:mt-14 flex justify-center">
+        <div className="mt-10 md:mt-14 flex w-full">
           <AppLink
             to="/services"
-            className="group inline-flex items-center gap-3 bg-accent text-accent-foreground font-semibold text-sm sm:text-base py-3 sm:py-4 pl-6 sm:pl-8 pr-3 sm:pr-4 rounded-full hover:opacity-90 transition-opacity shadow-lg"
+            className="group flex w-full items-center justify-between gap-3 bg-accent text-accent-foreground font-semibold text-sm sm:text-base py-3 sm:py-4 pl-6 sm:pl-8 pr-3 sm:pr-4 rounded-full hover:opacity-90 transition-opacity shadow-lg"
           >
             <span>Show All Services</span>
             <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border-2 border-accent-foreground/30 flex items-center justify-center group-hover:rotate-45 transition-transform duration-300">

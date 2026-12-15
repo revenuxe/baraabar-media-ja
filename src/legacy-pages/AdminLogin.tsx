@@ -52,8 +52,8 @@ const AdminLogin = () => {
   return (
     <>
       <SEOHead
-        title="Admin Login | Media.X by Revenuxe"
-        description="Admin login portal for Media.X by Revenuxe."
+        title="Admin Login | Baraabar Creative Agency"
+        description="Admin login portal for Baraabar Creative Agency."
         keywords="admin login"
         noIndex
       />

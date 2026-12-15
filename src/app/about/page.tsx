@@ -4,12 +4,13 @@ import AboutUs from "@/legacy-pages/AboutUs";
 import { breadcrumbSchema, createSeoMetadata, webPageSchema } from "@/lib/seo";
 
 export const metadata: Metadata = createSeoMetadata({
-  title: "About - AI Media Studio for Content That Performs",
+  title: "About Baraabar | Creative Agency in Bengaluru",
   description:
-    "Meet Media.X by Revenuxe, a Bangalore AI media company combining generative AI, filmmaking and performance creative to ship brand videos, UGC and product content faster.",
+    "Meet Baraabar, a Bengaluru creative agency combining generative AI, filmmaking and performance creative to ship brand videos, UGC and product content faster.",
   path: "/about",
   keywords: [
-    "about Media.X by Revenuxe",
+    "about Baraabar Creative Agency Bengaluru",
+    "creative agency Bengaluru",
     "AI media agency",
     "AI video studio",
     "content production India",
@@ -26,9 +27,9 @@ export default function AboutPage() {
         data={[
           webPageSchema({
             type: "AboutPage",
-            name: "About Media.X by Revenuxe",
+            name: "About Baraabar Creative Agency",
             description:
-              "Media.X by Revenuxe blends generative AI with production craft for AI video, ad films, UGC, product shoots and brand content.",
+              "Baraabar blends generative AI with production craft for AI video, ad films, UGC, product shoots and brand content.",
             path: "/about",
           }),
           breadcrumbSchema([

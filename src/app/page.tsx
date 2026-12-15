@@ -10,9 +10,9 @@ import {
 import { serviceList } from "@/data/serviceDetails";
 
 export const metadata: Metadata = createSeoMetadata({
-  title: "Media.X by Revenuxe - AI Video Production, Ad Films, UGC & Brand Shoots",
+  title: "Baraabar Creative Agency - Creative Strategy, Video & Brand Content",
   description:
-    "Media.X by Revenuxe is a Bangalore-based AI media studio producing AI videos, ad films, UGC ads, product shoots, motion graphics and brand content for modern brands.",
+    "Baraabar Creative Agency is a Bengaluru-based creative agency producing brand strategy, AI videos, ad films, UGC ads, product shoots, motion graphics and high-performing brand content.",
   path: "/",
   keywords: [
     "AI video production company",
@@ -31,7 +31,7 @@ export default function HomePage() {
       <JsonLd
         data={[
           webPageSchema({
-            name: "Media.X by Revenuxe AI Studio",
+            name: "Baraabar Creative Agency",
             description:
               "AI video production, ad films, UGC, product photography, brand shoots and performance creative for modern brands.",
             path: "/",

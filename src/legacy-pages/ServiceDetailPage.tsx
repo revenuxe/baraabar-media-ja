@@ -75,7 +75,7 @@ const ServiceDetailPage = ({ slug }: ServiceDetailPageProps) => {
   return (
     <div className="min-h-screen bg-background">
       <SEOHead
-        title={`${detail.title} | Media.X by Revenuxe AI Studio`}
+        title={`${detail.title} | Baraabar Creative Agency`}
         description={detail.shortDesc}
         canonical={`/services/${detail.slug}`}
         keywords={detail.keywords}
@@ -110,24 +110,33 @@ const ServiceDetailPage = ({ slug }: ServiceDetailPageProps) => {
           <div className="rounded-lg sm:rounded-2xl overflow-hidden shadow-2xl">
             <img src={assetSrc(image)} alt={detail.title} width={1920} height={1080} className="w-full h-[200px] sm:h-[300px] md:h-[500px] object-cover" />
           </div>
-          <div className="mt-6 sm:mt-8">
+          <div className="mt-6 sm:mt-8 flex items-center gap-2 sm:gap-3">
             <AppLink
               to="/contact"
-              className="flex items-center justify-between bg-accent text-accent-foreground font-semibold text-base sm:text-lg py-3 sm:py-4 pl-6 sm:pl-8 pr-3 sm:pr-4 rounded-full hover:opacity-90 transition-opacity"
+              className="flex flex-1 items-center justify-between bg-accent text-accent-foreground font-semibold text-sm sm:text-lg py-3 sm:py-4 pl-4 sm:pl-8 pr-2 sm:pr-4 rounded-full hover:opacity-90 transition-opacity"
             >
-              <span>Start Your {detail.title} Project</span>
+              <span>Start Your Project</span>
               <span className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border-2 border-accent-foreground/30 flex items-center justify-center ml-4">
                 <ArrowUpRight size={20} />
               </span>
             </AppLink>
+            <a
+              href={`https://wa.me/919886285028?text=${encodeURIComponent(`Hi Baraabar, I'm interested in ${detail.title}.`)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Chat with Baraabar about ${detail.title} on WhatsApp`}
+              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-foreground shadow-md transition-transform hover:scale-105 sm:h-14 sm:w-14"
+            >
+              <img src="/whatsapp.svg" alt="" aria-hidden="true" className="h-6 w-6 sm:h-7 sm:w-7" />
+            </a>
           </div>
         </div>
       </section>
 
       <SeoAnswerSummary
         eyebrow="Direct Answer"
-        title={`${detail.title} by media.x by Revenuxe`}
-        answer={`media.x by Revenuxe provides ${detail.title.toLowerCase()} for brands that need polished, platform-ready content with strategy, production, post-production and performance variants handled by one team.`}
+        title={`${detail.title} by Baraabar`}
+        answer={`Baraabar provides ${detail.title.toLowerCase()} for brands that need polished, platform-ready content with strategy, production, post-production and performance variants handled by one team.`}
         points={[
           detail.useCases[0],
           detail.deliverables[0],
@@ -141,7 +150,7 @@ const ServiceDetailPage = ({ slug }: ServiceDetailPageProps) => {
           <div className="max-w-4xl mx-auto">
             <span className="text-accent font-semibold text-xs uppercase tracking-wider">Overview</span>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif font-bold mt-2 mb-6">
-              Why brands choose media.x by Revenuxe for {detail.title}
+              Why brands choose Baraabar for {detail.title}
             </h2>
             <p className="text-muted-foreground text-base sm:text-lg leading-relaxed">{detail.longDesc}</p>
           </div>

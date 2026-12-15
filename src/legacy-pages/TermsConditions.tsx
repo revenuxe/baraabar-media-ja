@@ -10,9 +10,9 @@ const TermsConditions = () => {
     <div className="min-h-screen bg-background">
       <SEOHead
         title="Terms & Conditions | Media.X by Revenuxe AI Studio — Service Agreement"
-        description="Terms & conditions for engaging Media.X by Revenuxe for AI video production, ad films, UGC, product shoots and content services. Scope, payment, IP, deliverables and revisions."
+        description="Terms and conditions for engaging Baraabar Creative Agency for AI video production, ad films, UGC, product shoots and content services."
         canonical="/terms-and-conditions"
-        keywords="Media.X by Revenuxe terms and conditions, AI video production agreement, ad film service agreement, content production terms, IP ownership video, payment terms studio India"
+        keywords="Baraabar terms and conditions, AI video production agreement, ad film service agreement, content production terms, IP ownership video, payment terms studio India"
       />
       <Navbar />
       <AnimatedSection>
@@ -155,9 +155,9 @@ const TermsConditions = () => {
 
             <h2 className="text-xl sm:text-2xl font-serif mb-4">17. Contact</h2>
             <div className="bg-secondary rounded-xl p-5 text-sm text-muted-foreground space-y-1">
-              <p><strong className="text-foreground">media.x by Revenuxe</strong></p>
+              <p><strong className="text-foreground">Baraabar Creative Agency</strong></p>
               <p>Bangalore, India</p>
-              <p>Email: hello@media.revenuxe.com</p>
+              <p>Email: baraabar.com@gmail.com</p>
               <p>Phone: +91 98862 85028</p>
             </div>
           </div>

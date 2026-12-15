@@ -10,12 +10,14 @@ import {
 import { serviceList } from "@/data/serviceDetails";
 
 export const metadata: Metadata = createSeoMetadata({
-  title: "AI Video, Ad Film, UGC & Content Production Services",
+  title: "Creative Agency Services in Bengaluru | Video, Ads & UGC",
   description:
-    "Explore Media.X by Revenuxe's full suite of AI video, ad film, UGC, product, brand, motion graphics, podcast and performance creative services for D2C, SaaS and modern brands.",
+    "Explore Baraabar's full suite of AI video, ad film, UGC, product, brand, motion graphics, podcast and performance creative services for D2C, SaaS and modern brands.",
   path: "/services",
   keywords: [
-    "AI video production services",
+    "creative agency Bengaluru",
+    "creative agency services Bengaluru",
+    "video production company Bengaluru",
     "ad film production company",
     "UGC agency India",
     "performance creative agency",
@@ -34,7 +36,7 @@ export default function ServicesRoutePage() {
         data={[
           webPageSchema({
             type: "CollectionPage",
-            name: "Media.X by Revenuxe Services",
+            name: "Baraabar Creative Agency Services",
             description:
               "AI video, ad films, UGC, product photography, brand shoots, motion graphics, podcasts, AI avatars and performance creative services.",
             path: "/services",

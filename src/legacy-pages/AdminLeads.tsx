@@ -57,7 +57,7 @@ const AdminLeads = () => {
 
   return (
     <>
-      <SEOHead title="Leads | Media.X by Revenuxe Admin" description="Admin leads" keywords="admin" noIndex />
+      <SEOHead title="Leads | Baraabar Creative Agency Admin" description="Admin leads" keywords="admin" noIndex />
       <div className="min-h-screen bg-background">
         <header className="sticky top-0 z-30 bg-primary text-primary-foreground px-4 py-3 flex items-center justify-between shadow-lg">
           <div className="flex items-center gap-2">

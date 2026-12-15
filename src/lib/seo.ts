@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import type { ServiceDetail } from "@/data/serviceDetails";
 
-export const siteUrl = "https://media.revenuxe.com";
-export const siteName = "Media.X by Revenuxe";
-export const defaultOgImage = "/media-x-by-revenuxe-og.webp";
+export const siteUrl = "https://baraabar.com";
+export const siteName = "Baraabar Creative Agency";
+export const defaultOgImage = "/baraabar-logo.webp";
 
 export const absoluteUrl = (path = "/") => new URL(path, siteUrl).toString();
 
@@ -41,7 +41,7 @@ export const createSeoMetadata = ({
         url: image,
         width: 1200,
         height: 630,
-        alt: "Media.X by Revenuxe AI media production studio",
+        alt: "Baraabar Creative Agency production studio",
       },
     ],
   },
@@ -73,24 +73,25 @@ export const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   "@id": `${siteUrl}/#organization`,
-  name: "Media.X by Revenuxe",
-  alternateName: "Media.X by Revenuxe",
+  name: "Baraabar Creative Agency",
+  alternateName: "Baraabar",
   description:
-    "AI media company and content production studio specializing in AI video, ad films, UGC, product photography, brand shoots, motion graphics and performance creative.",
+    "Baraabar is a creative agency in Bengaluru specializing in AI video, ad films, UGC, product photography, brand shoots, motion graphics and performance creative.",
   url: siteUrl,
-  logo: absoluteUrl("/favicon.ico"),
+  logo: absoluteUrl("/baraabar-logo.webp"),
   image: absoluteUrl(defaultOgImage),
   telephone: "+919886285028",
-  email: "hello@media.revenuxe.com",
+  email: "baraabar.com@gmail.com",
   priceRange: "$$",
   areaServed: ["India", "Bangalore", "Mumbai", "Delhi", "Hyderabad", "Global remote"],
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Bangalore",
+    streetAddress: "575, 8th Main Rd, HBR Layout 5th Block, HRBR Layout, Nagavara",
+    addressLocality: "Bengaluru",
     addressRegion: "Karnataka",
     addressCountry: "IN",
   },
-  sameAs: ["https://www.linkedin.com/company/media-x-by-revenuxe"],
+  sameAs: [],
   knowsAbout: [
     "AI video production",
     "Ad film production",

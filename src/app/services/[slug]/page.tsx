@@ -29,12 +29,12 @@ export async function generateMetadata({
 
   if (!detail) {
     return {
-      title: "Service Not Found | Media.X by Revenuxe",
+      title: "Service Not Found | Baraabar Creative Agency",
     };
   }
 
   return createSeoMetadata({
-    title: `${detail.title} Agency`,
+    title: `${detail.title} Agency in Bengaluru | Baraabar`,
     description: detail.shortDesc,
     path: `/services/${detail.slug}`,
     keywords: detail.keywords.split(",").map((keyword) => keyword.trim()),

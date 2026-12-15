@@ -10,9 +10,9 @@ const PrivacyPolicy = () => {
     <div className="min-h-screen bg-background">
       <SEOHead
         title="Privacy Policy | Media.X by Revenuxe AI Studio — How We Protect Your Data"
-        description="Read Media.X by Revenuxe's privacy policy. Learn how our AI video and content production studio collects, stores, and protects your personal and brand information."
+        description="Read Baraabar Creative Agency's privacy policy. Learn how our creative studio collects, stores, and protects your personal and brand information."
         canonical="/privacy-policy"
-        keywords="Media.X by Revenuxe privacy policy, AI media data protection, video production privacy, brand data protection, GDPR, DPDP India"
+        keywords="Baraabar privacy policy, AI media data protection, video production privacy, brand data protection, GDPR, DPDP India"
       />
       <Navbar />
       <AnimatedSection>
@@ -108,7 +108,7 @@ const PrivacyPolicy = () => {
               <li><strong>Object</strong> to specific uses of your data</li>
             </ul>
             <p className="text-muted-foreground text-sm leading-relaxed mb-6">
-              Email <strong>hello@media.revenuxe.com</strong> to exercise any right.
+              Email <strong>baraabar.com@gmail.com</strong> to exercise any right.
             </p>
 
             <h2 className="text-xl sm:text-2xl font-serif mb-4">11. Children's Privacy</h2>
@@ -128,9 +128,9 @@ const PrivacyPolicy = () => {
 
             <h2 className="text-xl sm:text-2xl font-serif mb-4">14. Contact</h2>
             <div className="bg-secondary rounded-xl p-5 text-sm text-muted-foreground space-y-1">
-              <p><strong className="text-foreground">media.x by Revenuxe</strong></p>
+              <p><strong className="text-foreground">Baraabar Creative Agency</strong></p>
               <p>Bangalore, India</p>
-              <p>Email: hello@media.revenuxe.com</p>
+              <p>Email: baraabar.com@gmail.com</p>
               <p>Phone: +91 98862 85028</p>
             </div>
           </div>

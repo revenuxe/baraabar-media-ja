@@ -28,7 +28,7 @@ const footerLinks: Record<string, FooterLink[]> = {
     { label: "AI Scripts & Storyboards", href: "/services/scripts-storyboards", isRoute: true },
   ],
   Legal: [
-    { label: "Revenuxe", href: "https://revenuxe.com" },
+    { label: "Baraabar", href: "/about", isRoute: true },
     { label: "Privacy Policy", href: "/privacy-policy", isRoute: true },
     { label: "Terms & Conditions", href: "/terms-and-conditions", isRoute: true },
   ],
@@ -55,17 +55,18 @@ const FooterSection = () => {
             <div>
               <h4 className="font-bold text-sm mb-1">Studio</h4>
               <p className="text-sm text-muted-foreground">
-                media.x by Revenuxe<br />
-                Bangalore, India
+                Baraabar Creative Agency<br />
+                575, 8th Main Rd, HBR Layout 5th Block, HRBR Layout, Nagavara,<br />
+                Bengaluru, Karnataka 560043
               </p>
             </div>
             <div>
               <h4 className="font-bold text-sm mb-1">Phone</h4>
-              <p className="text-sm text-muted-foreground">+91 98862 85028</p>
+              <a href="tel:+919886285028" className="text-sm text-muted-foreground">+91 9886285028</a>
             </div>
             <div>
               <h4 className="font-bold text-sm mb-1">Email</h4>
-              <p className="text-sm text-muted-foreground">hello@media.revenuxe.com</p>
+              <a href="mailto:baraabar.com@gmail.com" className="text-sm text-muted-foreground">baraabar.com@gmail.com</a>
             </div>
           </div>
         </div>
@@ -76,11 +77,11 @@ const FooterSection = () => {
         <div className="max-w-7xl mx-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-6 md:gap-8">
           <div className="col-span-2">
             <p className="text-sm text-muted-foreground max-w-xs mb-6">
-              media.x by Revenuxe is an AI media company producing AI video, ad films, UGC-style content, and brand &amp; product shoots for modern brands.
+              Baraabar Creative Agency helps modern brands grow through strategic creative, video production, UGC, photography and digital campaigns.
             </p>
             <p className="text-xs text-muted-foreground mb-2">Visit us on:</p>
             <div className="flex gap-3">
-              <a href="https://www.linkedin.com/company/media-x-by-revenuxe" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full border border-foreground flex items-center justify-center hover:bg-accent hover:border-accent hover:text-accent-foreground transition-colors">
+              <a href="mailto:baraabar.com@gmail.com" className="w-9 h-9 rounded-full border border-foreground flex items-center justify-center hover:bg-accent hover:border-accent hover:text-accent-foreground transition-colors">
                 <Linkedin size={16} />
               </a>
             </div>
@@ -110,7 +111,7 @@ const FooterSection = () => {
 
       {/* Copyright */}
       <div className="bg-primary py-4 px-4 sm:px-6 text-center border-t border-border">
-        <p className="text-xs sm:text-sm text-primary-foreground">Copyright 2026 media.x by Revenuxe. All Rights Reserved.</p>
+        <p className="text-xs sm:text-sm text-primary-foreground">Copyright 2026 Baraabar Creative Agency. All Rights Reserved.</p>
       </div>
     </footer>
   );

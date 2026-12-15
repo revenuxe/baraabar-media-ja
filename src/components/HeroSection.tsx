@@ -5,6 +5,8 @@ import heroImg from "@/assets/hero-adfilm.webp";
 
 
 const HeroSection = () => {
+  const whatsappUrl = `https://wa.me/919886285028?text=${encodeURIComponent("Hi Baraabar, I'd like to talk about a creative project.")}`;
+
   return (
     <section id="home" className="relative">
       {/* Hero area */}
@@ -22,12 +24,12 @@ const HeroSection = () => {
         </div>
         <div className="max-w-7xl mx-auto relative z-10">
           <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-serif leading-[1.1] sm:leading-tight text-foreground">
-            AI Video, Ad Films <span className="italic font-normal text-accent">&amp;</span>
+            <span className="italic font-normal text-accent">Creative</span> Agency
             <br className="hidden sm:block" />
-            <span className="sm:hidden"> </span>Content That Converts
+            <span className="sm:hidden"> </span>for Video <span className="italic font-normal text-accent">&amp;</span> Brand Content
           </h1>
           <p className="mt-6 text-base sm:text-lg text-muted-foreground max-w-2xl">
-            media.x by Revenuxe is an AI media &amp; ad film production company building cinematic AI videos, UGC ads, product shoots and brand films for D2C, SaaS and modern brands — 10x faster, at a fraction of the cost.
+            Baraabar is a creative agency building cinematic AI videos, UGC ads, product shoots and brand films for D2C, SaaS and modern brands — 10x faster, at a fraction of the cost.
           </p>
         </div>
       </div>
@@ -43,16 +45,25 @@ const HeroSection = () => {
             className="w-full h-[200px] sm:h-[300px] md:h-[500px] object-cover"
           />
         </div>
-        <div className="mt-6 sm:mt-8">
+        <div className="mt-6 sm:mt-8 flex flex-row gap-2 sm:gap-3">
           <AppLink
             to="/contact"
-            className="flex items-center justify-between bg-accent text-accent-foreground font-semibold text-base sm:text-lg py-3 sm:py-4 pl-6 sm:pl-8 pr-3 sm:pr-4 rounded-full hover:opacity-90 transition-opacity"
+            className="flex flex-1 items-center justify-between bg-accent text-accent-foreground font-semibold text-sm sm:text-lg py-3 sm:py-4 pl-4 sm:pl-8 pr-2 sm:pr-4 rounded-full hover:opacity-90 transition-opacity"
           >
             <span>Start Your Project</span>
             <span className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border-2 border-accent-foreground/30 flex items-center justify-center ml-4">
               <ArrowUpRight size={20} />
             </span>
           </AppLink>
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Chat with Baraabar on WhatsApp"
+            className="flex h-12 w-12 shrink-0 items-center justify-center self-center rounded-full bg-white text-foreground shadow-md transition-transform hover:scale-105 sm:h-14 sm:w-14"
+          >
+            <img src="/whatsapp.svg" alt="" aria-hidden="true" className="h-6 w-6 sm:h-7 sm:w-7" />
+          </a>
         </div>
       </div>
     </section>

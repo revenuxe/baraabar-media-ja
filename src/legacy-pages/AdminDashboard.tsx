@@ -26,6 +26,8 @@ interface Lead {
   project_type: string | null;
   brand: string | null;
   message: string | null;
+  status: string | null;
+  updated_at: string | null;
   created_at: string;
 }
 
@@ -161,7 +163,7 @@ const AdminDashboard = () => {
 
   return (
     <>
-      <SEOHead title="Leads Dashboard | Media.X by Revenuxe Admin" description="Admin leads dashboard" keywords="admin" noIndex />
+      <SEOHead title="Leads Dashboard | Baraabar Creative Agency Admin" description="Admin leads dashboard" keywords="admin" noIndex />
       <div className="min-h-screen bg-background">
         <header className="sticky top-0 z-30 bg-primary text-primary-foreground shadow-lg">
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
@@ -169,7 +171,7 @@ const AdminDashboard = () => {
               <Users size={20} className="shrink-0" />
               <div className="min-w-0">
                 <h1 className="truncate text-lg font-serif">Leads Dashboard</h1>
-                <p className="text-xs text-primary-foreground/70">media.x by Revenuxe admin</p>
+                <p className="text-xs text-primary-foreground/70">Baraabar Creative Agency admin</p>
               </div>
             </div>
             <div className="flex items-center gap-1.5">
@@ -243,8 +245,9 @@ const AdminDashboard = () => {
                       <div className="flex shrink-0 items-center gap-1.5">
                         <button
                           onClick={() => setSelectedLead(lead)}
-                          className="p-2 rounded-full bg-primary/5 hover:bg-primary/10 text-primary transition-colors"
+                          className="flex h-9 w-9 items-center justify-center rounded-full bg-accent text-accent-foreground shadow-sm transition-transform hover:scale-105"
                           title="View lead"
+                          aria-label={`View ${lead.full_name} details`}
                         >
                           <Eye size={15} />
                         </button>
@@ -279,7 +282,7 @@ const AdminDashboard = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-4 sm:items-center"
+              className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-0 sm:items-center sm:p-4"
               onClick={() => setSelectedLead(null)}
             >
               <motion.div
@@ -288,7 +291,7 @@ const AdminDashboard = () => {
                 exit={{ y: 100, opacity: 0 }}
                 transition={{ type: "spring", damping: 25, stiffness: 300 }}
                 onClick={(event) => event.stopPropagation()}
-                className="w-full max-w-md overflow-hidden rounded-lg border border-border bg-card shadow-2xl"
+                className="w-full max-w-md overflow-hidden rounded-t-3xl border border-border bg-card shadow-2xl sm:rounded-2xl"
               >
                 <div className="flex items-center justify-between bg-primary px-5 py-4 text-primary-foreground">
                   <h2 className="text-base font-serif">Lead Details</h2>
@@ -296,16 +299,18 @@ const AdminDashboard = () => {
                     <X size={18} />
                   </button>
                 </div>
-                <div className="max-h-[65vh] space-y-3 overflow-y-auto p-5">
+                <div className="max-h-[70vh] space-y-3 overflow-y-auto px-5 pb-5 pt-6">
                   <DetailRow label="Full Name" value={selectedLead.full_name} />
                   <DetailRow label="Email" value={selectedLead.email} />
                   <DetailRow label="Phone" value={selectedLead.phone} />
                   <DetailRow label="Project Type" value={selectedLead.project_type} />
                   <DetailRow label="Brand" value={selectedLead.brand} />
                   <DetailRow label="Message" value={selectedLead.message} />
+                  <DetailRow label="Status" value={selectedLead.status} />
                   <DetailRow label="Submitted" value={formatDate(selectedLead.created_at)} />
+                  <DetailRow label="Last Updated" value={selectedLead.updated_at ? formatDate(selectedLead.updated_at) : null} />
                 </div>
-                <div className="grid grid-cols-1 gap-2 px-5 pb-5 sm:grid-cols-3">
+                <div className="grid grid-cols-1 gap-2 border-t border-border px-5 pb-6 pt-4 sm:grid-cols-3">
                   <a href={`mailto:${selectedLead.email}`} className="flex items-center justify-center gap-2 rounded-full border border-border px-4 py-2.5 text-sm font-medium hover:bg-muted">
                     <Mail size={14} /> Email
                   </a>

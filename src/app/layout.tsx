@@ -13,15 +13,15 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Media.X by Revenuxe - AI Video Production, Ad Films, UGC & Brand Shoots",
-    template: "%s | Media.X by Revenuxe",
+    default: "Baraabar Creative Agency | Creative Agency in Bengaluru",
+    template: "%s | Baraabar Creative Agency",
   },
   description:
-    "Media.X by Revenuxe is an AI media and content production studio for AI videos, ad films, UGC, product photography, brand shoots, motion graphics and performance creative.",
-  authors: [{ name: "Media.X by Revenuxe" }],
-  creator: "Media.X by Revenuxe",
-  publisher: "Media.X by Revenuxe",
-  applicationName: "Media.X by Revenuxe",
+    "Baraabar is a Bengaluru creative agency for brand strategy, AI video, ad films, UGC, product photography, brand shoots, motion graphics and performance creative.",
+  authors: [{ name: "Baraabar Creative Agency" }],
+  creator: "Baraabar Creative Agency",
+  publisher: "Baraabar Creative Agency",
+  applicationName: "Baraabar Creative Agency",
   icons: {
     icon: "/favicon.ico",
     shortcut: "/favicon.ico",
@@ -31,9 +31,9 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    siteName: "Media.X by Revenuxe",
+    siteName: "Baraabar Creative Agency",
     url: "/",
-    title: "Media.X by Revenuxe - AI Video Production, Ad Films, UGC & Brand Shoots",
+    title: "Baraabar Creative Agency | Creative Agency in Bengaluru",
     description:
       "AI video, ad films, UGC, product shoots and brand films built faster with AI and finished by real filmmakers.",
     images: [
@@ -41,13 +41,13 @@ export const metadata: Metadata = {
         url: defaultOgImage,
         width: 1200,
         height: 630,
-        alt: "Media.X by Revenuxe AI media production studio",
+        alt: "Baraabar Creative Agency logo",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Media.X by Revenuxe - AI Video Production, Ad Films, UGC & Brand Shoots",
+    title: "Baraabar Creative Agency | Creative Agency in Bengaluru",
     description:
       "AI video, ad films, UGC, product shoots and brand films built faster with AI and finished by real filmmakers.",
     images: [defaultOgImage],

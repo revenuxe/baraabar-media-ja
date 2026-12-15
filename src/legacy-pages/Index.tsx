@@ -15,8 +15,8 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEOHead
-        title="Media.X by Revenuxe – AI Media Company | AI Video, Ad Films, UGC & Product Shoots"
-        description="Media.X by Revenuxe is an AI media company building AI videos, ad films, UGC-style content, product & brand shoots, scriptwriting and storyboarding for modern brands."
+        title="Baraabar Creative Agency | AI Video, Ad Films, UGC & Brand Content"
+        description="Baraabar Creative Agency builds AI videos, ad films, UGC-style content, product and brand shoots, scriptwriting and storyboards for modern brands."
         canonical="/"
         keywords="AI media company, AI video generation, ad film production, UGC content, product photography, brand shoots, AI scriptwriting, storyboarding, content production agency"
       />
@@ -24,9 +24,12 @@ const Index = () => {
       <AnimatedSection>
         <HeroSection />
       </AnimatedSection>
+      <AnimatedSection delay={0.1}>
+        <ServicesSection />
+      </AnimatedSection>
       <SeoAnswerSummary
-        title="media.x by Revenuxe is an AI media studio for brands that need more high-performing content."
-        answer="media.x by Revenuxe helps D2C, SaaS, creator-led and enterprise brands produce AI videos, ad films, UGC ads, product photography, brand shoots, motion graphics and performance creative from one Bangalore-based production partner."
+        title="Baraabar is a creative agency for brands that need more high-performing content."
+        answer="Baraabar helps D2C, SaaS, creator-led and enterprise brands produce AI videos, ad films, UGC ads, product photography, brand shoots, motion graphics and performance creative from one Bengaluru-based creative partner."
         points={[
           "Best for AI video, ad films, UGC and product content",
           "Combines generative AI speed with real production craft",
@@ -35,9 +38,6 @@ const Index = () => {
       />
       <AnimatedSection delay={0.1}>
         <StatsSection />
-      </AnimatedSection>
-      <AnimatedSection delay={0.1}>
-        <ServicesSection />
       </AnimatedSection>
       <AnimatedSection delay={0.1}>
         <GoalsSection />

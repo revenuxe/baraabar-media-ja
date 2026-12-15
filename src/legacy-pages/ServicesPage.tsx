@@ -48,8 +48,8 @@ const ServicesPage = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEOHead
-        title="AI Video, Ad Film & Content Production Services | Media.X by Revenuxe"
-        description="Explore Media.X by Revenuxe's full suite of AI video, ad film, UGC, product, brand, motion graphics, podcast and performance creative services for D2C, SaaS and modern brands."
+        title="AI Video, Ad Film & Content Production Services | Baraabar"
+        description="Explore Baraabar's full suite of AI video, ad film, UGC, product, brand, motion graphics, podcast and performance creative services for D2C, SaaS and modern brands."
         canonical="/services"
         keywords="AI video production services, ad film production company, UGC agency India, performance creative agency, motion graphics studio, AI avatar agency, ecommerce video production, podcast production Bangalore, social media content agency"
       />
@@ -71,18 +71,18 @@ const ServicesPage = () => {
           <div className="max-w-7xl mx-auto relative z-10">
             <p className="text-accent font-semibold text-xs sm:text-sm tracking-widest uppercase mb-4">All Services</p>
             <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-serif leading-[1.1] sm:leading-tight text-foreground">
-              <span className="italic font-normal text-accent">Every</span> kind of content
-              <br className="hidden sm:block" /> your brand needs.
+              <span className="italic font-normal text-accent">Complete</span> creative services
+              <br className="hidden sm:block" /> for growing brands.
             </h1>
             <p className="mt-6 text-base sm:text-lg text-muted-foreground max-w-2xl">
-              From cinematic AI video and ad films to UGC, product shoots, motion graphics, podcasts and performance creative — media.x by Revenuxe is the AI media partner that ships everything, in one studio.
+              From cinematic AI video and ad films to UGC, product shoots, motion graphics, podcasts and performance creative — Baraabar ships everything in one studio.
             </p>
           </div>
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 -mt-16 sm:-mt-20 relative z-20">
           <div className="rounded-lg sm:rounded-2xl overflow-hidden shadow-2xl">
-            <img src={assetSrc(heroImg)} alt="media.x by Revenuxe AI media studio behind the scenes" width={1920} height={1080} className="w-full h-[200px] sm:h-[300px] md:h-[500px] object-cover" />
+            <img src={assetSrc(heroImg)} alt="Baraabar creative agency video production studio behind the scenes" width={1920} height={1080} className="w-full h-[200px] sm:h-[300px] md:h-[500px] object-cover" />
           </div>
           <div className="mt-6 sm:mt-8">
             <AppLink
@@ -100,8 +100,8 @@ const ServicesPage = () => {
 
       <SeoAnswerSummary
         eyebrow="Service Summary"
-        title="media.x by Revenuxe covers the full content production stack."
-        answer="Brands hire media.x by Revenuxe when they need one team for strategy, scripting, AI video generation, live shoots, creator-style UGC, editing, animation, performance variants and final delivery across every social and ad format."
+        title="Baraabar connects strategy, production and performance creative."
+        answer="Brands hire Baraabar when they need one Bengaluru creative agency for strategy, scripting, AI video generation, live shoots, creator-style UGC, editing, animation and performance-ready content."
         points={[
           "AI video, avatars and synthetic media",
           "Ad films, product shoots and brand campaigns",

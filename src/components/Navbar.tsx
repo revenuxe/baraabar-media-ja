@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import AppLink from "@/components/AppLink";
 import { assetSrc } from "@/lib/assets";
-import logo from "@/assets/media-x-logo.webp";
+import logo from "@/assets/baraabar-logo.webp";
 
 const navLinks = [
   { label: "Home", href: "/", isRoute: true },
@@ -21,7 +21,7 @@ const Navbar = () => {
     <header className="w-full bg-primary py-4 pl-0 pr-4 lg:pl-2 lg:pr-8 relative z-50">
       <div className="flex items-center justify-between w-full">
         <AppLink to="/" className="flex items-center gap-2">
-          <img src={assetSrc(logo)} alt="media.x logo" className="h-10 w-auto" />
+          <img src={assetSrc(logo)} alt="Baraabar Creative Agency logo" className="h-10 w-auto" />
         </AppLink>
 
         <nav className="hidden lg:flex items-center bg-primary-foreground/10 backdrop-blur-sm rounded-full px-2 py-1 border border-primary-foreground/20">

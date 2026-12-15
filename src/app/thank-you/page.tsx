@@ -4,7 +4,7 @@ import { createSeoMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = createSeoMetadata({
   title: "Thank You",
-  description: "Thank you for contacting Media.X by Revenuxe.",
+  description: "Thank you for contacting Baraabar Creative Agency.",
   path: "/thank-you",
   noIndex: true,
 });
