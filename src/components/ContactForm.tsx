@@ -24,7 +24,7 @@ const projectTypes = [
   "Product Shoot",
   "Brand / Lifestyle Shoot",
   "Scriptwriting & Storyboarding",
-  "Not sure — need guidance",
+  "Not sure, need guidance",
 ];
 
 interface ContactFormProps {
@@ -85,14 +85,14 @@ const ContactForm = ({ defaultProjectType }: ContactFormProps) => {
   };
 
   const inputClass =
-    "w-full px-4 py-3.5 rounded-xl border border-white/20 bg-white/10 text-primary-foreground text-base placeholder:text-primary-foreground/40 focus:outline-none focus:ring-2 focus:ring-white/30 focus:border-white/40 backdrop-blur-sm transition-all";
-  const labelClass = "block text-sm font-medium text-primary-foreground/90 mb-1.5";
+    "w-full px-4 py-3.5 rounded-xl border border-white/15 bg-background/70 text-foreground text-base placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent/60 focus:border-accent/60 transition-all";
+  const labelClass = "block text-sm font-medium text-card-foreground mb-1.5";
 
   return (
-    <section id="contact-form" className="relative py-16 md:py-24 px-4 sm:px-6 lg:px-12 overflow-hidden">
+    <section id="contact-form" className="relative py-10 sm:py-14 md:py-20 px-4 sm:px-6 lg:px-12 overflow-hidden">
       <div className="absolute inset-0">
         <img src={assetSrc(heroImg)} alt="" className="w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-primary/85" />
+        <div className="absolute inset-0 bg-primary/92" />
       </div>
 
       <div className="max-w-xl mx-auto relative z-10">
@@ -101,13 +101,13 @@ const ContactForm = ({ defaultProjectType }: ContactFormProps) => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-10 md:mb-14"
+          className="text-center mb-7 md:mb-10"
         >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif leading-snug mb-4 text-primary-foreground">
-            <span className="italic">Start</span> Your Content Project
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif leading-tight mb-3 text-primary-foreground">
+            <span className="italic text-accent">Start</span> Your Project
           </h2>
-          <p className="text-primary-foreground/70 text-base sm:text-lg max-w-md mx-auto">
-            Tell us about your brand and what you want to create — we'll come back with a plan within 24 hours.
+          <p className="text-primary-foreground/70 text-sm sm:text-base max-w-md mx-auto leading-relaxed">
+            Tell us about your brand and what you want to create. We'll come back with a plan within 24 hours.
           </p>
         </motion.div>
 
@@ -116,7 +116,7 @@ const ContactForm = ({ defaultProjectType }: ContactFormProps) => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7, delay: 0.15 }}
-          className="bg-white/10 backdrop-blur-xl border border-white/15 rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-10 shadow-2xl shadow-black/20"
+          className="bg-card/95 backdrop-blur-xl border border-white/15 rounded-2xl sm:rounded-3xl p-5 sm:p-8 md:p-10 shadow-2xl shadow-black/30"
         >
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>

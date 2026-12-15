@@ -29,7 +29,7 @@ const HeroSection = () => {
             <span className="sm:hidden"> </span>for Video <span className="italic font-normal text-accent">&amp;</span> Brand Content
           </h1>
           <p className="mt-4 sm:mt-5 text-sm sm:text-base text-muted-foreground max-w-2xl">
-            Baraabar is a creative agency building cinematic AI videos, UGC ads, product shoots and brand films for D2C, SaaS and modern brands — 10x faster, at a fraction of the cost.
+            Baraabar is a creative agency building cinematic AI videos, UGC ads, product shoots and brand films for D2C, SaaS and modern brands.
           </p>
         </div>
       </div>

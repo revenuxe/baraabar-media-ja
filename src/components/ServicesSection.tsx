@@ -15,10 +15,10 @@ import imgBrand from "@/assets/svc-brand-shoot.webp";
 import imgScript from "@/assets/svc-script.webp";
 
 const services = [
-  { image: imgAiVideo, title: "Cinematic AI Video Production", desc: "AI-generated cinematic ads, brand films & social cuts — broadcast-ready, in days not months.", variant: "default" as const },
+  { image: imgAiVideo, title: "Cinematic AI Video Production", desc: "AI-generated cinematic ads, brand films and social cuts. Broadcast-ready in days, not months.", variant: "default" as const },
   { image: imgProduct, title: "Product Photography & Shoots", desc: "Studio + lifestyle product photography that lifts CTR and conversions for D2C and ecommerce.", variant: "default" as const },
-  { image: imgUgc, title: "UGC & Creator-Style Content", desc: "High-volume creator-led UGC built for Meta, TikTok and Reels — built to perform.", variant: "orange" as const },
-  { image: imgAdfilm, title: "Ad Film Production", desc: "End-to-end ad film production — concept, direction, shoot and post for brand and performance.", variant: "default" as const },
+  { image: imgUgc, title: "UGC & Creator-Style Content", desc: "High-volume creator-led UGC built for Meta, TikTok and Reels. Designed to perform.", variant: "orange" as const },
+  { image: imgAdfilm, title: "Ad Film Production", desc: "End-to-end ad film production from concept and direction to shoot and post.", variant: "default" as const },
   { image: imgBrand, title: "Brand & Lifestyle Shoots", desc: "Fashion, F&B, real estate and lifestyle brand shoots that build iconic visual identities.", variant: "lime" as const },
   { image: imgScript, title: "AI Scriptwriting & Storyboarding", desc: "AI-assisted scripts, hooks and storyboards so every frame is built to convert.", variant: "default" as const },
 ];
