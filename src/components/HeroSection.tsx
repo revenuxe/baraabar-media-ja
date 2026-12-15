@@ -24,7 +24,7 @@ const HeroSection = () => {
         </div>
         <div className="max-w-7xl mx-auto relative z-10">
           <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-serif leading-[1.1] sm:leading-tight text-foreground">
-            <span className="italic font-normal text-accent">Creative</span> Agency
+            <span className="italic font-normal text-accent">Creative</span> Agency in Bangalore
             <br className="hidden sm:block" />
             <span className="sm:hidden"> </span>for Video <span className="italic font-normal text-accent">&amp;</span> Brand Content
           </h1>

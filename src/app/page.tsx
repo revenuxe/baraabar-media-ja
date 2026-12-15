@@ -10,9 +10,9 @@ import {
 import { serviceList } from "@/data/serviceDetails";
 
 export const metadata: Metadata = createSeoMetadata({
-  title: "Baraabar Creative Agency | Creative Strategy, Video & Brand Content",
+  title: "Creative Agency in Bangalore | Video, Ads & Brand Content | Baraabar",
   description:
-    "Baraabar Creative Agency is a Bengaluru-based creative agency producing brand strategy, AI videos, ad films, UGC ads, product shoots, motion graphics and high-performing brand content.",
+    "Baraabar is a creative agency in Bangalore producing brand strategy, AI videos, ad films, UGC ads, product shoots, motion graphics and high-performing brand content.",
   path: "/",
   keywords: [
     "AI video production company",
