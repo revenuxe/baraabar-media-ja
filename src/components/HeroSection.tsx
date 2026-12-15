@@ -45,7 +45,7 @@ const HeroSection = () => {
             className="w-full h-[170px] sm:h-[260px] md:h-[420px] object-cover"
           />
         </div>
-        <div className="mt-4 sm:mt-6 flex flex-row gap-2 sm:gap-3">
+        <div className="mt-7 sm:mt-9 flex flex-row gap-2 sm:gap-3">
           <AppLink
             to="/contact"
             className="flex flex-1 items-center justify-between bg-accent text-accent-foreground font-semibold text-sm sm:text-lg py-3 sm:py-4 pl-4 sm:pl-8 pr-2 sm:pr-4 rounded-full hover:opacity-90 transition-opacity"

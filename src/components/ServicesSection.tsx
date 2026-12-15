@@ -196,7 +196,7 @@ const ServicesSection = () => {
   }
 
   return (
-    <section id="service" className="pb-8 pt-14 md:pb-14 md:pt-20 px-4 sm:px-6 lg:px-12">
+    <section id="service" className="pb-8 pt-10 md:pb-14 md:pt-20 px-4 sm:px-6 lg:px-12">
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col sm:flex-row items-start justify-between mb-6 md:mb-9 gap-3">
           <h2 className="text-xl sm:text-2xl md:text-3xl font-serif max-w-2xl">
