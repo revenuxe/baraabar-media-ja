@@ -24,9 +24,9 @@ const services = [
 ];
 
 const variantClasses = {
-  default: "bg-card border border-border shadow-md",
-  lime: "bg-lime text-foreground shadow-md",
-  orange: "bg-accent text-accent-foreground shadow-md",
+  default: "bg-card border border-white/10 shadow-md",
+  lime: "bg-lime text-foreground border border-white/20 shadow-md",
+  orange: "bg-accent text-accent-foreground border border-white/20 shadow-md",
 };
 
 const ServiceCard = ({
@@ -41,19 +41,19 @@ const ServiceCard = ({
   <motion.div
     layout
     transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-    className={`rounded-2xl p-5 sm:p-7 flex flex-col justify-between min-h-[260px] sm:min-h-[300px] cursor-pointer group ${variantClasses[service.variant]} ${isExpanded ? "ring-2 ring-accent" : ""}`}
+    className={`rounded-2xl p-4 sm:p-6 flex flex-col justify-between min-h-[230px] sm:min-h-[270px] cursor-pointer group transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/45 hover:shadow-lg hover:shadow-black/20 ${variantClasses[service.variant]} ${isExpanded ? "ring-2 ring-accent" : ""}`}
     onClick={onToggle}
   >
-    <div className="w-full h-32 sm:h-36 rounded-xl overflow-hidden mb-5 sm:mb-6">
+    <div className="w-full h-28 sm:h-32 rounded-xl overflow-hidden mb-4 sm:mb-5">
       <img src={assetSrc(service.image)} alt={service.title} loading="lazy" className="w-full h-full object-cover" />
     </div>
     <div>
-      <h3 className="text-lg sm:text-xl font-bold font-sans mb-2">{service.title}</h3>
-      <p className="text-sm opacity-70 leading-relaxed mb-4 sm:mb-5">{service.desc}</p>
+      <h3 className="text-base sm:text-lg font-bold font-sans mb-1.5">{service.title}</h3>
+      <p className="text-xs sm:text-sm opacity-70 leading-relaxed mb-3 sm:mb-4">{service.desc}</p>
       <div className="flex flex-wrap items-center gap-2">
         <button
           onClick={(e) => { e.stopPropagation(); onToggle(); }}
-          className="flex items-center gap-1.5 rounded-full border border-accent px-5 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
+          className={`flex items-center gap-1.5 rounded-full border px-5 py-2 text-sm font-medium transition-colors ${service.variant === "orange" || service.variant === "lime" ? "border-white bg-white text-accent hover:bg-white/90" : "border-accent hover:bg-accent hover:text-accent-foreground"}`}
         >
           <Plus size={16} className={`transition-transform duration-300 ${isExpanded ? "rotate-45" : ""}`} />
           {isExpanded ? "Close" : "Learn More"}
@@ -64,9 +64,9 @@ const ServiceCard = ({
           rel="noopener noreferrer"
           onClick={(e) => e.stopPropagation()}
           aria-label={`Ask Baraabar about ${service.title} on WhatsApp`}
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-accent bg-accent text-accent-foreground transition-colors hover:brightness-110"
+          className={`flex h-10 w-10 items-center justify-center rounded-full border transition-colors hover:brightness-110 ${service.variant === "orange" || service.variant === "lime" ? "border-white bg-white" : "border-accent bg-accent text-accent-foreground"}`}
         >
-          <img src="/whatsapp.svg" alt="" aria-hidden="true" className="h-5 w-5 invert" />
+          <img src="/whatsapp.svg" alt="" aria-hidden="true" className={`h-5 w-5 ${service.variant === "orange" || service.variant === "lime" ? "" : "invert"}`} />
         </a>
       </div>
     </div>
@@ -196,10 +196,10 @@ const ServicesSection = () => {
   }
 
   return (
-    <section id="service" className="py-12 md:py-20 px-4 sm:px-6 lg:px-12">
+    <section id="service" className="py-8 md:py-14 px-4 sm:px-6 lg:px-12">
       <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col sm:flex-row items-start justify-between mb-8 md:mb-12 gap-4">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif max-w-2xl">
+        <div className="flex flex-col sm:flex-row items-start justify-between mb-6 md:mb-9 gap-3">
+          <h2 className="text-xl sm:text-2xl md:text-3xl font-serif max-w-2xl">
             <span className="font-bold">AI-Powered</span> Video, Ad Film & Content Production Services
           </h2>
           <AppLink

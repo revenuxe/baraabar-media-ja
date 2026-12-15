@@ -10,7 +10,7 @@ const HeroSection = () => {
   return (
     <section id="home" className="relative">
       {/* Hero area */}
-      <div className="bg-secondary pt-10 sm:pt-16 pb-24 sm:pb-32 px-4 sm:px-6 lg:px-12 relative overflow-hidden">
+      <div className="bg-secondary pt-8 sm:pt-12 pb-20 sm:pb-24 px-4 sm:px-6 lg:px-12 relative overflow-hidden">
         {/* Hexagonal pattern overlay */}
         <div className="absolute inset-0 opacity-10">
           <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
@@ -23,29 +23,29 @@ const HeroSection = () => {
           </svg>
         </div>
         <div className="max-w-7xl mx-auto relative z-10">
-          <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-serif leading-[1.1] sm:leading-tight text-foreground">
+          <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-serif leading-[1.1] sm:leading-tight text-foreground">
             <span className="italic font-normal text-accent">Creative</span> Agency
             <br className="hidden sm:block" />
             <span className="sm:hidden"> </span>for Video <span className="italic font-normal text-accent">&amp;</span> Brand Content
           </h1>
-          <p className="mt-6 text-base sm:text-lg text-muted-foreground max-w-2xl">
+          <p className="mt-4 sm:mt-5 text-sm sm:text-base text-muted-foreground max-w-2xl">
             Baraabar is a creative agency building cinematic AI videos, UGC ads, product shoots and brand films for D2C, SaaS and modern brands — 10x faster, at a fraction of the cost.
           </p>
         </div>
       </div>
 
       {/* Hero image */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 -mt-16 sm:-mt-20 relative z-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 -mt-12 sm:-mt-16 relative z-20">
         <div className="rounded-lg sm:rounded-2xl overflow-hidden shadow-2xl">
           <img
             src={assetSrc(heroImg)}
             alt="Behind the scenes of a cinematic ad film production shoot with professional cinema camera"
             width={1920}
             height={1080}
-            className="w-full h-[200px] sm:h-[300px] md:h-[500px] object-cover"
+            className="w-full h-[170px] sm:h-[260px] md:h-[420px] object-cover"
           />
         </div>
-        <div className="mt-6 sm:mt-8 flex flex-row gap-2 sm:gap-3">
+        <div className="mt-4 sm:mt-6 flex flex-row gap-2 sm:gap-3">
           <AppLink
             to="/contact"
             className="flex flex-1 items-center justify-between bg-accent text-accent-foreground font-semibold text-sm sm:text-lg py-3 sm:py-4 pl-4 sm:pl-8 pr-2 sm:pr-4 rounded-full hover:opacity-90 transition-opacity"
