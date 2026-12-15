@@ -1,4 +1,4 @@
-import { Linkedin } from "lucide-react";
+import { Instagram, Linkedin } from "lucide-react";
 import AppLink from "@/components/AppLink";
 
 type FooterLink = { label?: string; href?: string; isRoute?: boolean };
@@ -81,8 +81,11 @@ const FooterSection = () => {
             </p>
             <p className="text-xs text-muted-foreground mb-2">Visit us on:</p>
             <div className="flex gap-3">
-              <a href="mailto:baraabar.com@gmail.com" className="w-9 h-9 rounded-full border border-foreground flex items-center justify-center hover:bg-accent hover:border-accent hover:text-accent-foreground transition-colors">
+              <a href="https://www.linkedin.com/company/baraabar/" target="_blank" rel="noopener noreferrer" aria-label="Baraabar on LinkedIn" className="w-9 h-9 rounded-full border border-foreground flex items-center justify-center hover:bg-accent hover:border-accent hover:text-accent-foreground transition-colors">
                 <Linkedin size={16} />
+              </a>
+              <a href="https://www.instagram.com/thebaraabar/" target="_blank" rel="noopener noreferrer" aria-label="Baraabar on Instagram" className="w-9 h-9 rounded-full border border-foreground flex items-center justify-center hover:bg-accent hover:border-accent hover:text-accent-foreground transition-colors">
+                <Instagram size={16} />
               </a>
             </div>
           </div>
