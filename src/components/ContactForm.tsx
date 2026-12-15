@@ -8,6 +8,12 @@ import { useToast } from "@/hooks/use-toast";
 import { assetSrc } from "@/lib/assets";
 import heroImg from "@/assets/hero-adfilm.webp";
 
+declare global {
+  interface Window {
+    gtag?: (...args: unknown[]) => void;
+  }
+}
+
 const leadSchema = z.object({
   full_name: z.string().trim().min(1, "Name is required").max(200, "Name is too long"),
   email: z.string().trim().email("Invalid email address").max(255, "Email is too long"),
@@ -81,6 +87,11 @@ const ContactForm = ({ defaultProjectType }: ContactFormProps) => {
       return;
     }
 
+    window.gtag?.("event", "conversion", {
+      send_to: "AW-18430311742/B44dCOXrhM0dEL76oNRE",
+      value: 1.0,
+      currency: "INR",
+    });
     window.location.assign("/thank-you");
   };
 

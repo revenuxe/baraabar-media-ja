@@ -1,6 +1,12 @@
 import { Instagram, Linkedin } from "lucide-react";
 import AppLink from "@/components/AppLink";
 
+declare global {
+  interface Window {
+    gtag?: (...args: unknown[]) => void;
+  }
+}
+
 type FooterLink = { label?: string; href?: string; isRoute?: boolean };
 
 const footerLinks: Record<string, FooterLink[]> = {
@@ -62,7 +68,29 @@ const FooterSection = () => {
             </div>
             <div>
               <h4 className="font-bold text-sm mb-1">Phone</h4>
-              <a href="tel:+919886285028" className="text-sm text-muted-foreground">+91 9886285028</a>
+              <a
+                href="tel:+919886285028"
+                className="text-sm text-muted-foreground"
+                onClick={(event) => {
+                  event.preventDefault();
+                  const url = "tel:+919886285028";
+                  let navigated = false;
+                  const callback = () => {
+                    if (navigated) return;
+                    navigated = true;
+                    window.location.assign(url);
+                  };
+                  window.gtag?.("event", "conversion", {
+                    send_to: "AW-18430311742/LVeKCOjrhM0dEL76oNRE",
+                    value: 1.0,
+                    currency: "INR",
+                    event_callback: callback,
+                  });
+                  window.setTimeout(callback, 1000);
+                }}
+              >
+                +91 9886285028
+              </a>
             </div>
             <div>
               <h4 className="font-bold text-sm mb-1">Email</h4>
