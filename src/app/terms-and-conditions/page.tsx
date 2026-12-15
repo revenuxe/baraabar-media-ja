@@ -4,7 +4,7 @@ import TermsConditions from "@/legacy-pages/TermsConditions";
 import { breadcrumbSchema, createSeoMetadata, webPageSchema } from "@/lib/seo";
 
 export const metadata: Metadata = createSeoMetadata({
-  title: "Terms & Conditions - Service Agreement",
+  title: "Terms & Conditions | Service Agreement",
   description:
     "Terms and conditions for engaging Baraabar Creative Agency for AI video production, ad films, UGC, product shoots and content services. Scope, payment, IP, deliverables and revisions.",
   path: "/terms-and-conditions",

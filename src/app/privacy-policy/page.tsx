@@ -4,7 +4,7 @@ import PrivacyPolicy from "@/legacy-pages/PrivacyPolicy";
 import { breadcrumbSchema, createSeoMetadata, webPageSchema } from "@/lib/seo";
 
 export const metadata: Metadata = createSeoMetadata({
-  title: "Privacy Policy - How We Protect Your Data",
+  title: "Privacy Policy | How We Protect Your Data",
   description:
     "Read Baraabar Creative Agency's privacy policy. Learn how our creative studio collects, stores, and protects your personal and brand information.",
   path: "/privacy-policy",

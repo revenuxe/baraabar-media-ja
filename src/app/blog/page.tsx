@@ -14,7 +14,7 @@ import {
 export const revalidate = 30;
 
 export const metadata: Metadata = createSeoMetadata({
-  title: "Blog - AI Video, Content Production & Creative SEO",
+  title: "Blog | AI Video, Content Production & Creative SEO",
   description:
     "Read Baraabar insights on AI video production, ad films, UGC, product shoots, performance creative and SEO-led content marketing.",
   path: "/blog",
