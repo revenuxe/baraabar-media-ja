@@ -1,101 +1,62 @@
 "use client";
-
 import { useState } from "react";
-import { Menu, X, ArrowUpRight } from "lucide-react";
-import AppLink from "@/components/AppLink";
-import { assetSrc } from "@/lib/assets";
-import logo from "@/assets/baraabar-logo.webp";
+import Link from "next/link";
+import { Menu, X } from "lucide-react";
 
-const navLinks = [
-  { label: "Home", href: "/", isRoute: true },
-  { label: "Services", href: "/services", isRoute: true },
-  { label: "Blog", href: "/blog", isRoute: true },
-  { label: "About Us", href: "/about", isRoute: true },
-  { label: "Contact Us", href: "/contact", isRoute: true },
+export const links = [
+  ["Services", "/services"],
+  ["Projects", "/#projects"],
+  ["Process", "/#process"],
+  ["About", "/about"],
+  ["Free SEO Audit", "/contact?service=Free%20SEO%20audit"],
 ];
 
-const Navbar = () => {
-  const [mobileOpen, setMobileOpen] = useState(false);
-
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
   return (
-    <header className="w-full bg-primary py-4 pl-0 pr-4 lg:pl-2 lg:pr-8 relative z-50">
-      <div className="flex items-center justify-between w-full">
-        <AppLink to="/" className="flex items-center gap-2">
-          <img src={assetSrc(logo)} alt="Baraabar Creative Agency logo" className="h-10 w-auto" />
-        </AppLink>
-
-        <nav className="hidden lg:flex items-center bg-primary-foreground/10 backdrop-blur-sm rounded-full px-2 py-1 border border-primary-foreground/20">
-          {navLinks.map((link) =>
-            link.isRoute ? (
-              <AppLink
-                key={link.label}
-                to={link.href}
-                className="px-5 py-2 rounded-full text-sm font-medium transition-colors text-primary-foreground/80 hover:text-primary-foreground"
-              >
-                {link.label}
-              </AppLink>
-            ) : (
-              <a
-                key={link.label}
-                href={link.href}
-                className="px-5 py-2 rounded-full text-sm font-medium transition-colors text-primary-foreground/80 hover:text-primary-foreground"
-              >
-                {link.label}
-              </a>
-            )
-          )}
-        </nav>
-
-        <a
-          href="/contact"
-          className="hidden lg:flex w-11 h-11 rounded-full bg-accent items-center justify-center text-accent-foreground hover:scale-105 transition-transform"
-        >
-          <ArrowUpRight size={20} />
-        </a>
-
+    <header className="site-header mx-auto max-w-7xl">
+      <div className="flex flex-wrap items-center justify-between px-4 sm:px-6 lg:px-12 py-3 lg:py-7">
+        <Link href="/">
+          <img
+            src="/baraabar-logo.webp"
+            alt="Baraabar Venture & Product Studio"
+            width={2171}
+            height={724}
+            className="h-auto w-[clamp(176px,50vw,208px)] sm:w-60 lg:w-60 xl:w-72"
+          />
+        </Link>
         <button
-          onClick={() => setMobileOpen(!mobileOpen)}
-          className="lg:hidden text-primary-foreground"
+          className="-mr-2.5 grid size-11 place-items-center lg:hidden"
+          aria-expanded={open}
+          aria-label="Menu"
+          onClick={() => setOpen(!open)}
         >
-          {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+          {open ? <X /> : <Menu />}
         </button>
-      </div>
-
-      {mobileOpen && (
-        <nav className="lg:hidden mt-4 flex flex-col gap-2 bg-primary rounded-xl p-4">
-          {navLinks.map((link) =>
-            link.isRoute ? (
-              <AppLink
-                key={link.label}
-                to={link.href}
-                className="text-primary-foreground/80 hover:text-primary-foreground py-2 px-4 rounded-lg text-sm font-medium"
-                onClick={() => setMobileOpen(false)}
-              >
-                {link.label}
-              </AppLink>
-            ) : (
-              <a
-                key={link.label}
-                href={link.href}
-                className="text-primary-foreground/80 hover:text-primary-foreground py-2 px-4 rounded-lg text-sm font-medium"
-                onClick={() => setMobileOpen(false)}
-              >
-                {link.label}
-              </a>
-            )
-          )}
-          <AppLink
-            to="/contact"
-            className="flex items-center justify-center gap-2 bg-accent text-accent-foreground font-semibold py-3 px-6 rounded-full mt-2 hover:scale-105 transition-transform text-sm"
-            onClick={() => setMobileOpen(false)}
+        <nav
+          className={
+            (open ? "flex" : "hidden") +
+            " w-full flex-col gap-5 pt-5 lg:flex lg:w-auto lg:flex-row lg:items-center lg:pt-0 lg:gap-8"
+          }
+        >
+          {links.map(([name, url]) => (
+            <Link
+              key={name}
+              className="hover:text-accent"
+              href={url}
+              onClick={() => setOpen(false)}
+            >
+              {name}
+            </Link>
+          ))}
+          <Link
+            href="/contact"
+            className="border border-current rounded-lg px-4 py-3 hover:border-accent"
           >
-            <span>Start Your Project</span>
-            <ArrowUpRight size={16} />
-          </AppLink>
+            Request a quote
+          </Link>
         </nav>
-      )}
+      </div>
     </header>
   );
-};
-
-export default Navbar;
+}

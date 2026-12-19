@@ -1,15 +1,5 @@
-import type { Metadata } from "next";
-import AdminLeads from "@/legacy-pages/AdminLeads";
-
-export const metadata: Metadata = {
-  title: "Leads",
-  description: "Admin leads.",
-  robots: {
-    index: false,
-    follow: false,
-  },
-};
+import { redirect } from "next/navigation";
 
 export default function AdminLeadsRoutePage() {
-  return <AdminLeads />;
+  redirect("/admin/dashboard");
 }

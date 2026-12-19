@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 206" role="img" aria-label="Google Partner">
+  <g transform="translate(84 0) scale(5.5)">
+    <path fill="#4285f4" d="M23.7 12.27c0-.85-.08-1.67-.22-2.45H12v4.64h6.56a5.6 5.6 0 0 1-2.43 3.68v3.01h3.9c2.28-2.1 3.67-5.2 3.67-8.88Z"/>
+    <path fill="#34a853" d="M12 24c3.24 0 5.96-1.07 8.03-2.85l-3.9-3.01c-1.1.74-2.5 1.18-4.13 1.18-3.13 0-5.79-2.11-6.74-4.96H1.23v3.12A12 12 0 0 0 12 24Z"/>
+    <path fill="#fbbc04" d="M5.26 14.36a7.48 7.48 0 0 1 0-4.72V6.52H1.23a12 12 0 0 0 0 10.96Z"/>
+    <path fill="#ea4335" d="M12 4.68c1.77 0 3.35.61 4.6 1.8l3.43-3.43A11.53 11.53 0 0 0 12 0 12 12 0 0 0 1.23 6.52l4.03 3.12C6.21 6.79 8.87 4.68 12 4.68Z"/>
+  </g>
+  <text x="0" y="195" font-family="Arial, sans-serif" font-weight="600" font-size="37" letter-spacing="-1" fill="#5f6368" textLength="299" lengthAdjust="spacingAndGlyphs">Google Partner</text>
+</svg>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/integrations/supabase/client";
 import { AnimatePresence, motion } from "framer-motion";
@@ -58,6 +58,9 @@ const isThisWeek = (date: string) => {
   return value >= weekStart;
 };
 
+const stages = ["new", "contacted", "qualified", "closed"];
+const fields =
+  "id,full_name,email,phone,project_type,brand,message,status,updated_at,created_at";
 const AdminDashboard = () => {
   const router = useRouter();
   const [leads, setLeads] = useState<Lead[]>([]);
@@ -67,52 +70,124 @@ const AdminDashboard = () => {
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [search, setSearch] = useState("");
 
-  const fetchLeads = async () => {
-    setIsRefreshing(true);
-    const { data } = await supabase
-      .from("leads")
-      .select("*")
-      .order("created_at", { ascending: false });
-    setLeads((data as Lead[]) || []);
-    setLoading(false);
-    setIsRefreshing(false);
-  };
+  const [stage, setStage] = useState("");
+  const [problem, setProblem] = useState("");
+  const [actionError, setActionError] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [synced, setSynced] = useState<Date | null>(null);
+  const revision = useRef(0);
 
-  useEffect(() => {
-    const checkAuth = async () => {
+  const clearInbox = useCallback(() => {
+    revision.current++;
+    setLeads([]);
+    setSelectedLead(null);
+    setSynced(null);
+    setLoading(true);
+    router.replace("/admin/login");
+  }, [router]);
+
+  const fetchLeads = useCallback(async () => {
+    const request = ++revision.current;
+    setIsRefreshing(true);
+    try {
       const {
         data: { session },
+        error: sessionError,
       } = await supabase.auth.getSession();
-
-      if (!session) {
-        router.replace("/admin/login");
-        return;
-      }
-
-      const { data: roleData } = await supabase
+      if (request !== revision.current) return;
+      if (sessionError || !session) return clearInbox();
+      const role = await supabase
         .from("user_roles")
         .select("role")
         .eq("user_id", session.user.id)
         .eq("role", "admin")
         .maybeSingle();
+      if (request !== revision.current) return;
+      if (role.error) throw role.error;
+      if (!role.data) return clearInbox();
 
-      if (!roleData) {
-        await supabase.auth.signOut();
-        router.replace("/admin/login");
-        return;
+      const rows = new Map<string, Lead>();
+      let offset = 0;
+      while (true) {
+        const { data, error, count } = await supabase
+          .from("leads")
+          .select(fields, { count: "exact" })
+          .order("created_at", { ascending: false })
+          .order("id", { ascending: false })
+          .range(offset, offset + 499);
+        if (request !== revision.current) return;
+        if (error) throw error;
+        for (const row of data) rows.set(row.id, row);
+        offset += data.length;
+        if (!data.length || offset >= (count ?? offset)) break;
       }
+      setLeads([...rows.values()]);
+      setSelectedLead((prev) => (prev ? (rows.get(prev.id) ?? null) : null));
+      setSynced(new Date());
+      setProblem("");
+    } catch {
+      if (request === revision.current)
+        setProblem(
+          "Could not refresh the inbox. Check your connection and retry.",
+        );
+    } finally {
+      if (request === revision.current) {
+        setIsRefreshing(false);
+        setLoading(false);
+      }
+    }
+  }, [clearInbox]);
 
-      fetchLeads();
+  useEffect(() => {
+    void fetchLeads();
+    const refresh = () => {
+      if (!document.hidden) void fetchLeads();
     };
+    const interval = window.setInterval(refresh, 30000);
+    document.addEventListener("visibilitychange", refresh);
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((event) => {
+      if (event === "SIGNED_OUT") clearInbox();
+    });
+    return () => {
+      revision.current++;
+      subscription.unsubscribe();
+      window.clearInterval(interval);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, [fetchLeads, clearInbox]);
 
-    checkAuth();
-  }, [router]);
+  const updateStatus = async (lead: Lead, status: string) => {
+    setSaving(true);
+    setActionError("");
+    const result = await supabase
+      .from("leads")
+      .update({ status })
+      .eq("id", lead.id)
+      .eq("status", lead.status)
+      .select(fields)
+      .single();
+    if (result.error)
+      setActionError(
+        "Status could not be saved. Refresh the lead and try again.",
+      );
+    else {
+      setLeads((prev) =>
+        prev.map((row) => (row.id === lead.id ? result.data : row)),
+      );
+      setSelectedLead((prev) => (prev?.id === lead.id ? result.data : prev));
+      void fetchLeads();
+    }
+    setSaving(false);
+  };
 
   const filteredLeads = useMemo(() => {
     const query = search.trim().toLowerCase();
-    if (!query) return leads;
+    const matches = stage ? leads.filter((l) => l.status === stage) : leads;
+    if (!query) return matches;
 
-    return leads.filter((lead) =>
+    return matches.filter((lead) =>
       [
         lead.full_name,
         lead.email,
@@ -126,7 +201,7 @@ const AdminDashboard = () => {
         .toLowerCase()
         .includes(query),
     );
-  }, [leads, search]);
+  }, [leads, search, stage]);
 
   const todayCount = useMemo(() => {
     const today = new Date();
@@ -147,7 +222,19 @@ const AdminDashboard = () => {
     if (!confirm("Delete this lead?")) return;
 
     setDeletingId(id);
-    await supabase.from("leads").delete().eq("id", id);
+    setActionError("");
+    const result = await supabase
+      .from("leads")
+      .delete()
+      .eq("id", id)
+      .select("id")
+      .single();
+    if (result.error) {
+      setDeletingId(null);
+      setActionError("Delete failed. Refresh the inbox and try again.");
+      return;
+    }
+    void fetchLeads();
     setLeads((prev) => prev.filter((lead) => lead.id !== id));
     if (selectedLead?.id === id) setSelectedLead(null);
     setDeletingId(null);
@@ -156,22 +243,31 @@ const AdminDashboard = () => {
   if (loading) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
-        <span className="h-8 w-8 border-3 border-primary/20 border-t-primary rounded-full animate-spin" />
+        <span className="h-8 w-8 border-2 border-white/20 border-t-accent rounded-full animate-spin" />
       </div>
     );
   }
 
   return (
     <>
-      <SEOHead title="Leads Dashboard | Baraabar Creative Agency Admin" description="Admin leads dashboard" keywords="admin" noIndex />
+      <SEOHead
+        title="Leads Dashboard | Baraabar Admin"
+        description="Admin leads dashboard"
+        keywords="admin"
+        noIndex
+      />
       <div className="min-h-screen bg-background">
         <header className="sticky top-0 z-30 bg-primary text-primary-foreground shadow-lg">
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
             <div className="flex min-w-0 items-center gap-3">
               <Users size={20} className="shrink-0" />
               <div className="min-w-0">
-                <h1 className="truncate text-lg font-serif">Leads Dashboard</h1>
-                <p className="text-xs text-primary-foreground/70">Baraabar Creative Agency admin</p>
+                <h1 className="truncate text-lg font-semibold">
+                  Leads Dashboard
+                </h1>
+                <p className="text-xs text-primary-foreground/70">
+                  Baraabar admin
+                </p>
               </div>
             </div>
             <div className="flex items-center gap-1.5">
@@ -181,7 +277,10 @@ const AdminDashboard = () => {
                 disabled={isRefreshing}
                 title="Refresh leads"
               >
-                <RefreshCw size={16} className={isRefreshing ? "animate-spin" : ""} />
+                <RefreshCw
+                  size={16}
+                  className={isRefreshing ? "animate-spin" : ""}
+                />
               </button>
               <button
                 onClick={handleLogout}
@@ -195,19 +294,64 @@ const AdminDashboard = () => {
         </header>
 
         <main className="mx-auto max-w-6xl px-4 py-5 sm:py-6">
-          <section className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <MetricCard icon={Users} label="Total leads" value={leads.length} />
-            <MetricCard icon={CalendarClock} label="Today" value={todayCount} />
-            <MetricCard icon={RefreshCw} label="This week" value={weekCount} />
-          </section>
+          {problem && (
+            <p role="alert" className="mb-4 rounded-lg bg-red-950 p-3">
+              {problem}{" "}
+              <button className="underline" onClick={fetchLeads}>
+                Retry
+              </button>
+            </p>
+          )}
+          {actionError && !selectedLead && <p role="alert">{actionError}</p>}
+          {synced && (
+            <section className="grid grid-cols-3 gap-2 sm:gap-3">
+              <MetricCard
+                icon={Users}
+                label="Total leads"
+                value={leads.length}
+              />
+              <MetricCard
+                icon={CalendarClock}
+                label="Today"
+                value={todayCount}
+              />
+              <MetricCard
+                icon={RefreshCw}
+                label="This week"
+                value={weekCount}
+              />
+            </section>
+          )}
 
           <section className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="text-xl font-serif font-bold">Lead Inbox</h2>
-              <p className="text-sm text-muted-foreground">Review and manage contact form submissions.</p>
+              <h2 className="text-xl font-bold">Lead Inbox</h2>
+              <p className="text-sm text-muted-foreground">
+                {synced
+                  ? "Updated " +
+                    synced.toLocaleTimeString() +
+                    " · Auto-refresh every 30s"
+                  : "Waiting for first sync"}
+              </p>
             </div>
+            <select
+              aria-label="Filter by status"
+              value={stage}
+              onChange={(event) => setStage(event.target.value)}
+              className="rounded-xl bg-card p-3 border sm:ml-auto"
+            >
+              <option value="">All statuses</option>
+              {stages.map((s) => (
+                <option key={s} value={s}>
+                  {s} ({leads.filter((l) => l.status === s).length})
+                </option>
+              ))}
+            </select>
             <div className="relative w-full sm:max-w-xs">
-              <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
+              <Search
+                size={15}
+                className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+              />
               <input
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
@@ -218,12 +362,16 @@ const AdminDashboard = () => {
           </section>
 
           <section className="mt-4">
-            {filteredLeads.length === 0 ? (
+            {!synced ? null : filteredLeads.length === 0 ? (
               <div className="text-center py-20 text-muted-foreground">
                 <Users size={48} className="mx-auto mb-3 opacity-30" />
-                <p className="text-lg font-serif">{leads.length === 0 ? "No leads yet" : "No matching leads"}</p>
+                <p className="text-lg font-semibold">
+                  {leads.length === 0 ? "No leads yet" : "No matching leads"}
+                </p>
                 <p className="text-sm mt-1">
-                  {leads.length === 0 ? "Form submissions will appear here." : "Try a different name, email, location, or timeline."}
+                  {leads.length === 0
+                    ? "Form submissions will appear here."
+                    : "Try a different name, email, service, or status."}
                 </p>
               </div>
             ) : (
@@ -238,13 +386,22 @@ const AdminDashboard = () => {
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0 flex-1">
-                        <h3 className="truncate text-sm font-semibold text-foreground">{lead.full_name}</h3>
-                        <p className="mt-0.5 truncate text-xs text-muted-foreground">{lead.email}</p>
-                        <p className="mt-1 text-[11px] text-muted-foreground/70">{formatDate(lead.created_at)}</p>
+                        <h3 className="truncate text-sm font-semibold text-foreground">
+                          {lead.full_name}
+                        </h3>
+                        <p className="mt-0.5 truncate text-xs text-muted-foreground">
+                          {lead.email}
+                        </p>
+                        <p className="mt-1 text-[11px] text-muted-foreground/70">
+                          {formatDate(lead.created_at)}
+                        </p>
                       </div>
                       <div className="flex shrink-0 items-center gap-1.5">
                         <button
-                          onClick={() => setSelectedLead(lead)}
+                          onClick={() => {
+                            setActionError("");
+                            setSelectedLead(lead);
+                          }}
                           className="flex h-9 w-9 items-center justify-center rounded-full bg-accent text-accent-foreground shadow-sm transition-transform hover:scale-105"
                           title="View lead"
                           aria-label={`View ${lead.full_name} details`}
@@ -266,6 +423,7 @@ const AdminDashboard = () => {
                       </div>
                     </div>
                     <div className="mt-3 flex flex-wrap gap-1.5">
+                      <Badge>{lead.status ?? "new"}</Badge>
                       {lead.project_type && <Badge>{lead.project_type}</Badge>}
                       {lead.brand && <Badge>{lead.brand}</Badge>}
                     </div>
@@ -294,28 +452,69 @@ const AdminDashboard = () => {
                 className="w-full max-w-md overflow-hidden rounded-t-3xl border border-border bg-card shadow-2xl sm:rounded-2xl"
               >
                 <div className="flex items-center justify-between bg-primary px-5 py-4 text-primary-foreground">
-                  <h2 className="text-base font-serif">Lead Details</h2>
-                  <button onClick={() => setSelectedLead(null)} className="rounded-full p-1 hover:bg-primary-foreground/10 transition-colors">
+                  <h2 className="text-base font-semibold">Lead Details</h2>
+                  <button
+                    onClick={() => setSelectedLead(null)}
+                    className="rounded-full p-1 hover:bg-primary-foreground/10 transition-colors"
+                  >
                     <X size={18} />
                   </button>
                 </div>
-                <div className="max-h-[70vh] space-y-3 overflow-y-auto px-5 pb-5 pt-6">
+                <div className="max-h-[55dvh] space-y-3 overflow-y-auto px-5 pb-5 pt-6">
                   <DetailRow label="Full Name" value={selectedLead.full_name} />
                   <DetailRow label="Email" value={selectedLead.email} />
                   <DetailRow label="Phone" value={selectedLead.phone} />
-                  <DetailRow label="Project Type" value={selectedLead.project_type} />
+                  <DetailRow
+                    label="Project Type"
+                    value={selectedLead.project_type}
+                  />
                   <DetailRow label="Brand" value={selectedLead.brand} />
                   <DetailRow label="Message" value={selectedLead.message} />
-                  <DetailRow label="Status" value={selectedLead.status} />
-                  <DetailRow label="Submitted" value={formatDate(selectedLead.created_at)} />
-                  <DetailRow label="Last Updated" value={selectedLead.updated_at ? formatDate(selectedLead.updated_at) : null} />
+                  <label className="block text-sm">
+                    Status
+                    <select
+                      disabled={saving}
+                      value={selectedLead.status ?? "new"}
+                      onChange={(e) =>
+                        updateStatus(selectedLead, e.target.value)
+                      }
+                      className="block w-full bg-muted border rounded-xl p-3 mt-2"
+                    >
+                      {stages.map((s) => (
+                        <option key={s}>{s}</option>
+                      ))}
+                    </select>
+                  </label>
+                  {actionError && (
+                    <p role="alert" className="text-red-300">
+                      {actionError}
+                    </p>
+                  )}
+                  <DetailRow
+                    label="Submitted"
+                    value={formatDate(selectedLead.created_at)}
+                  />
+                  <DetailRow
+                    label="Last Updated"
+                    value={
+                      selectedLead.updated_at
+                        ? formatDate(selectedLead.updated_at)
+                        : null
+                    }
+                  />
                 </div>
                 <div className="grid grid-cols-1 gap-2 border-t border-border px-5 pb-6 pt-4 sm:grid-cols-3">
-                  <a href={`mailto:${selectedLead.email}`} className="flex items-center justify-center gap-2 rounded-full border border-border px-4 py-2.5 text-sm font-medium hover:bg-muted">
+                  <a
+                    href={`mailto:${selectedLead.email}`}
+                    className="flex items-center justify-center gap-2 rounded-full border border-border px-4 py-2.5 text-sm font-medium hover:bg-muted"
+                  >
                     <Mail size={14} /> Email
                   </a>
                   {selectedLead.phone && (
-                    <a href={`tel:${selectedLead.phone}`} className="flex items-center justify-center gap-2 rounded-full border border-border px-4 py-2.5 text-sm font-medium hover:bg-muted">
+                    <a
+                      href={`tel:${selectedLead.phone}`}
+                      className="flex items-center justify-center gap-2 rounded-full border border-border px-4 py-2.5 text-sm font-medium hover:bg-muted"
+                    >
                       <Phone size={14} /> Call
                     </a>
                   )}
@@ -344,13 +543,15 @@ const MetricCard = ({
   label: string;
   value: number;
 }) => (
-  <div className="rounded-lg border border-border bg-card p-4 shadow-sm">
+  <div className="rounded-lg border border-border bg-card p-2 sm:p-4 shadow-sm">
     <div className="flex items-center justify-between gap-3">
       <div>
-        <p className="text-xs font-medium uppercase tracking-[0.08em] text-muted-foreground">{label}</p>
-        <p className="mt-2 text-3xl font-serif text-foreground">{value}</p>
+        <p className="text-[10px] sm:text-xs font-medium uppercase tracking-wide text-muted-foreground">
+          {label}
+        </p>
+        <p className="mt-2 text-3xl font-semibold text-foreground">{value}</p>
       </div>
-      <span className="rounded-full bg-primary/5 p-3 text-primary">
+      <span className="hidden sm:block rounded-full bg-accent/10 p-3 text-accent">
         <Icon size={18} />
       </span>
     </div>
@@ -363,10 +564,18 @@ const Badge = ({ children }: { children: React.ReactNode }) => (
   </span>
 );
 
-const DetailRow = ({ label, value }: { label: string; value: string | null }) => (
+const DetailRow = ({
+  label,
+  value,
+}: {
+  label: string;
+  value: string | null;
+}) => (
   <div className="flex items-start justify-between gap-3 border-b border-border/50 py-1.5 last:border-0">
     <span className="shrink-0 text-xs text-muted-foreground">{label}</span>
-    <span className="text-right text-sm font-medium text-foreground">{value || "-"}</span>
+    <span className="min-w-0 break-words whitespace-pre-wrap text-right text-sm font-medium text-foreground">
+      {value || "-"}
+    </span>
   </div>
 );
 

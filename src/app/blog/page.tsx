@@ -5,27 +5,16 @@ import FooterSection from "@/components/FooterSection";
 import JsonLd from "@/components/JsonLd";
 import Navbar from "@/components/Navbar";
 import { getBlogPosts, formatPostDate } from "@/lib/blog";
-import {
-  breadcrumbSchema,
-  createSeoMetadata,
-  webPageSchema,
-} from "@/lib/seo";
+import { breadcrumbSchema, createSeoMetadata, webPageSchema } from "@/lib/seo";
 
 export const revalidate = 30;
 
 export const metadata: Metadata = createSeoMetadata({
-  title: "Blog | AI Video, Content Production & Creative SEO",
+  title: "Web Design & Digital Marketing Blog",
   description:
-    "Read Baraabar insights on AI video production, ad films, UGC, product shoots, performance creative and SEO-led content marketing.",
+    "Read Baraabar’s practical guides to search visibility, content planning and digital campaigns for growing businesses.",
   path: "/blog",
-  keywords: [
-    "Baraabar Creative Agency blog",
-    "AI video production blog",
-    "content production SEO",
-    "UGC marketing tips",
-    "creative studio blog",
-    "creative content blog",
-  ],
+  keywords: ["web design Bengaluru", "SEO", "digital marketing Bengaluru"],
 });
 
 export default async function BlogPage() {
@@ -40,9 +29,9 @@ export default async function BlogPage() {
         data={[
           webPageSchema({
             type: "CollectionPage",
-            name: "Baraabar Creative Agency Blog",
+            name: "Baraabar Blog",
             description:
-              "AI video, production, UGC, performance creative and SEO insights from Baraabar.",
+              "Read Baraabar’s practical guides to search visibility, content planning and digital campaigns for growing businesses.",
             path: "/blog",
           }),
           breadcrumbSchema([
@@ -59,10 +48,12 @@ export default async function BlogPage() {
             Baraabar Insights
           </p>
           <h1 className="max-w-4xl text-4xl font-serif leading-tight sm:text-5xl md:text-7xl">
-            Ideas for content that <span className="italic text-accent">ships</span>, ranks and sells.
+            Ideas for content that{" "}
+            <span className="italic text-accent">ships</span>, ranks and sells.
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-primary-foreground/75 sm:text-lg">
-            Practical notes on AI video, content production systems, UGC, ad films, SEO and the creative workflows modern brands need to move faster.
+            Practical guides to web design, search visibility and digital
+            campaigns.
           </p>
         </div>
       </section>
@@ -75,7 +66,9 @@ export default async function BlogPage() {
                 <p className="text-xs font-semibold uppercase tracking-widest text-accent">
                   Featured
                 </p>
-                <h2 className="mt-2 text-2xl font-serif sm:text-4xl">Latest thinking</h2>
+                <h2 className="mt-2 text-2xl font-serif sm:text-4xl">
+                  Latest thinking
+                </h2>
               </div>
               <div className="flex flex-wrap gap-2">
                 {categories.map((category) => (
@@ -107,7 +100,8 @@ export default async function BlogPage() {
                   <div className="mb-5 flex flex-wrap items-center gap-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                     <span className="text-accent">{featuredPost.category}</span>
                     <span className="inline-flex items-center gap-1.5">
-                      <CalendarDays size={14} /> {formatPostDate(featuredPost.publishedAt)}
+                      <CalendarDays size={14} />{" "}
+                      {formatPostDate(featuredPost.publishedAt)}
                     </span>
                     <span className="inline-flex items-center gap-1.5">
                       <Clock size={14} /> {featuredPost.readingTime} min read
@@ -135,7 +129,9 @@ export default async function BlogPage() {
             <p className="text-xs font-semibold uppercase tracking-widest text-accent">
               All Articles
             </p>
-            <h2 className="mt-2 text-2xl font-serif sm:text-4xl">Production, AI and growth notes</h2>
+            <h2 className="mt-2 text-2xl font-serif sm:text-4xl">
+              Production, AI and growth notes
+            </h2>
           </div>
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {otherPosts.map((post) => (
@@ -158,7 +154,9 @@ export default async function BlogPage() {
                     <span className="text-accent">{post.category}</span>
                     <span>{post.readingTime} min</span>
                   </div>
-                  <h3 className="text-xl font-serif leading-tight">{post.title}</h3>
+                  <h3 className="text-xl font-serif leading-tight">
+                    {post.title}
+                  </h3>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                     {post.excerpt}
                   </p>

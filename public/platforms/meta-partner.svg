@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 138" role="img" aria-label="Meta Business Partner">
+  <defs>
+    <linearGradient id="blue" x2="1" y2=".4">
+      <stop stop-color="#0064df"/><stop offset="1" stop-color="#0086ff"/>
+    </linearGradient>
+  </defs>
+  <path d="M60 28C49 13 42 7 33 7C18 7 7 34 7 55C7 68 12 74 21 74C32 74 40 61 52 41L65 21C72 11 78 7 86 7C103 7 115 35 115 55C115 68 110 74 101 74C89 74 81 60 71 44Z" fill="none" stroke="url(#blue)" stroke-width="12"/>
+  <g fill="#1c2b33" font-family="Arial, sans-serif">
+    <text x="139" y="78" font-size="102" letter-spacing="-4" textLength="261" lengthAdjust="spacingAndGlyphs">Meta</text>
+    <text x="0" y="134" font-size="48" textLength="399" lengthAdjust="spacingAndGlyphs">Business Partner</text>
+  </g>
+</svg>

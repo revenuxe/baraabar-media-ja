@@ -6,16 +6,9 @@ import { breadcrumbSchema, createSeoMetadata, webPageSchema } from "@/lib/seo";
 export const metadata: Metadata = createSeoMetadata({
   title: "Privacy Policy | How We Protect Your Data",
   description:
-    "Read Baraabar Creative Agency's privacy policy. Learn how our creative studio collects, stores, and protects your personal and brand information.",
+    "How Baraabar collects, stores and protects personal information.",
   path: "/privacy-policy",
-  keywords: [
-    "Baraabar Creative Agency privacy policy",
-    "AI media data protection",
-    "video production privacy",
-    "brand data protection",
-    "GDPR",
-    "DPDP India",
-  ],
+  keywords: ["Baraabar privacy policy"],
 });
 
 export default function PrivacyPolicyPage() {
@@ -26,7 +19,7 @@ export default function PrivacyPolicyPage() {
           webPageSchema({
             name: "Privacy Policy",
             description:
-              "Privacy policy for Baraabar Creative Agency's creative production services.",
+              "How Baraabar collects, stores and protects personal information.",
             path: "/privacy-policy",
           }),
           breadcrumbSchema([

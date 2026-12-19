@@ -10,23 +10,11 @@ import {
 import { serviceList } from "@/data/serviceDetails";
 
 export const metadata: Metadata = createSeoMetadata({
-  title: "Creative Agency Services in Bengaluru | Video, Ads & UGC",
+  title: "Web Design & Digital Marketing Services",
   description:
-    "Explore Baraabar's full suite of AI video, ad film, UGC, product, brand, motion graphics, podcast and performance creative services for D2C, SaaS and modern brands.",
+    "Compare web design, SEO, social media, email marketing, lead generation and Google Ads services. Explore deliverables and request a quote.",
   path: "/services",
-  keywords: [
-    "creative agency Bengaluru",
-    "creative agency services Bengaluru",
-    "video production company Bengaluru",
-    "ad film production company",
-    "UGC agency India",
-    "performance creative agency",
-    "motion graphics studio",
-    "AI avatar agency",
-    "ecommerce video production",
-    "podcast production Bangalore",
-    "social media content agency",
-  ],
+  keywords: ["web design Bengaluru", "SEO", "digital marketing Bengaluru"],
 });
 
 export default function ServicesRoutePage() {
@@ -36,9 +24,9 @@ export default function ServicesRoutePage() {
         data={[
           webPageSchema({
             type: "CollectionPage",
-            name: "Baraabar Creative Agency Services",
+            name: "Baraabar Services",
             description:
-              "AI video, ad films, UGC, product photography, brand shoots, motion graphics, podcasts, AI avatars and performance creative services.",
+              "Compare web design, SEO, social media, email marketing, lead generation and Google Ads services. Explore deliverables and request a quote.",
             path: "/services",
           }),
           breadcrumbSchema([

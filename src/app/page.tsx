@@ -10,19 +10,11 @@ import {
 import { serviceList } from "@/data/serviceDetails";
 
 export const metadata: Metadata = createSeoMetadata({
-  title: "Creative Agency in Bangalore | Video, Ads & Brand Content",
+  title: "Web Design & Digital Marketing in Bangalore",
   description:
-    "Baraabar is a creative agency in Bangalore producing brand strategy, AI videos, ad films, UGC ads, product shoots, motion graphics and high-performing brand content.",
+    "Baraabar builds responsive websites and runs SEO, social media, email, lead generation and advertising campaigns in Bengaluru.",
   path: "/",
-  keywords: [
-    "AI video production company",
-    "ad film production company Bangalore",
-    "UGC agency India",
-    "AI media company",
-    "product photography Bangalore",
-    "brand shoot agency",
-    "performance creative agency",
-  ],
+  keywords: ["web design Bengaluru", "SEO", "digital marketing Bengaluru"],
 });
 
 export default function HomePage() {
@@ -31,9 +23,9 @@ export default function HomePage() {
       <JsonLd
         data={[
           webPageSchema({
-            name: "Baraabar Creative Agency",
+            name: "Baraabar",
             description:
-              "AI video production, ad films, UGC, product photography, brand shoots and performance creative for modern brands.",
+              "Baraabar builds responsive websites and runs SEO, social media, email, lead generation and advertising campaigns in Bengaluru.",
             path: "/",
           }),
           breadcrumbSchema([{ name: "Home", path: "/" }]),

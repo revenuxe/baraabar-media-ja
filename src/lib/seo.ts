@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import type { ServiceDetail } from "@/data/serviceDetails";
 
-export const siteUrl = "https://baraabar.com";
-export const siteName = "Baraabar Creative Agency";
+export const siteUrl = "https://www.baraabar.com";
+export const revenuxeUrl = "https://www.revenuxe.com/";
+export const siteName = "Baraabar";
 export const defaultOgImage = "/baraabar-logo.webp";
 
 export const absoluteUrl = (path = "/") => new URL(path, siteUrl).toString();
@@ -24,14 +25,15 @@ export const createSeoMetadata = ({
   noIndex = false,
   image = defaultOgImage,
 }: SeoMetadataInput): Metadata => ({
-  title,
+  title: {absolute: title.includes("Baraabar") ? title : title + " | Baraabar"},
   description,
   alternates: {
-    canonical: path,
+    canonical: absoluteUrl(path),
   },
   keywords,
   openGraph: {
     type: "website",
+    locale: "en_IN",
     siteName,
     title,
     description,
@@ -39,9 +41,8 @@ export const createSeoMetadata = ({
     images: [
       {
         url: image,
-        width: 1200,
-        height: 630,
-        alt: "Baraabar Creative Agency production studio",
+        ...(image === defaultOgImage && { width: 2171, height: 724 }),
+        alt: "Baraabar",
       },
     ],
   },
@@ -71,36 +72,44 @@ export const createSeoMetadata = ({
 
 export const organizationSchema = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
+  "@type": "LocalBusiness",
   "@id": `${siteUrl}/#organization`,
-  name: "Baraabar Creative Agency",
+  name: "Baraabar",
   alternateName: "Baraabar",
   description:
-    "Baraabar is a creative agency in Bengaluru specializing in AI video, ad films, UGC, product photography, brand shoots, motion graphics and performance creative.",
+    "Baraabar builds responsive websites and runs SEO, social media, email, lead generation and advertising campaigns in Bengaluru.",
   url: siteUrl,
   logo: absoluteUrl("/baraabar-logo.webp"),
   image: absoluteUrl(defaultOgImage),
   telephone: "+919886285028",
   email: "baraabar.com@gmail.com",
-  priceRange: "$$",
-  areaServed: ["India", "Bangalore", "Mumbai", "Delhi", "Hyderabad", "Global remote"],
+  parentOrganization: {"@type":"Organization",name:"Revenuxe",url:revenuxeUrl},
+  areaServed: [
+    "India",
+    "Bangalore",
+    "Mumbai",
+    "Delhi",
+    "Hyderabad",
+    "Dubai",
+    "Global remote",
+  ],
   address: {
     "@type": "PostalAddress",
-    streetAddress: "575, 8th Main Rd, HBR Layout 5th Block, HRBR Layout, Nagavara",
+    streetAddress:
+      "575, 8th Main Rd, HBR Layout 5th Block, HRBR Layout, Nagavara",
     addressLocality: "Bengaluru",
     addressRegion: "Karnataka",
+    postalCode: "560043",
     addressCountry: "IN",
   },
-  sameAs: [],
+  sameAs: ["https://www.instagram.com/thebaraabar/","https://www.linkedin.com/company/baraabar/"],
   knowsAbout: [
-    "AI video production",
-    "Ad film production",
-    "UGC content",
-    "Product photography",
-    "Brand shoots",
-    "Motion graphics",
-    "Performance creative",
-    "AI avatars",
+    "Web development",
+    "SEO",
+    "Social media marketing",
+    "Email marketing",
+    "Lead generation",
+    "Ads management",
   ],
 };
 
@@ -164,17 +173,8 @@ export const serviceSchema = (detail: ServiceDetail) => ({
   provider: {
     "@id": `${siteUrl}/#organization`,
   },
-  areaServed: ["India", "Global remote"],
-  audience: {
-    "@type": "Audience",
-    audienceType: "D2C brands, SaaS companies, agencies, founders and modern marketing teams",
-  },
-  offers: {
-    "@type": "Offer",
-    availability: "https://schema.org/InStock",
-    url: absoluteUrl("/contact"),
-    priceCurrency: "INR",
-  },
+  areaServed: organizationSchema.areaServed,
+  mainEntityOfPage: {"@id": absoluteUrl("/services/"+detail.slug)+"#webpage"},
 });
 
 export const faqSchema = (faqs: ServiceDetail["faqs"]) => ({

@@ -14,43 +14,41 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Baraabar Creative Agency | Creative Agency in Bengaluru",
-    template: "%s | Baraabar Creative Agency",
+    default: "Baraabar | Web Design & Digital Marketing in Bengaluru",
+    template: "%s | Baraabar",
   },
   description:
-    "Baraabar is a Bengaluru creative agency for brand strategy, AI video, ad films, UGC, product photography, brand shoots, motion graphics and performance creative.",
-  authors: [{ name: "Baraabar Creative Agency" }],
-  creator: "Baraabar Creative Agency",
-  publisher: "Baraabar Creative Agency",
-  applicationName: "Baraabar Creative Agency",
+    "Baraabar builds responsive websites and runs SEO, social media, email, lead generation and advertising campaigns in Bengaluru.",
+  authors: [{ name: "Baraabar" }],
+  creator: "Baraabar",
+  publisher: "Baraabar",
+  applicationName: "Baraabar",
   icons: {
     icon: "/favicon.ico",
     shortcut: "/favicon.ico",
   },
-  alternates: {
-    canonical: "/",
-  },
+
   openGraph: {
     type: "website",
-    siteName: "Baraabar Creative Agency",
+    siteName: "Baraabar",
     url: "/",
-    title: "Baraabar Creative Agency | Creative Agency in Bengaluru",
+    title: "Baraabar | Web Design & Digital Marketing in Bengaluru",
     description:
-      "AI video, ad films, UGC, product shoots and brand films built faster with AI and finished by real filmmakers.",
+      "Baraabar builds responsive websites and runs SEO, social media, email, lead generation and advertising campaigns in Bengaluru.",
     images: [
       {
         url: defaultOgImage,
-        width: 1200,
-        height: 630,
-        alt: "Baraabar Creative Agency logo",
+        width: 2171,
+        height: 724,
+        alt: "Baraabar logo",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Baraabar Creative Agency | Creative Agency in Bengaluru",
+    title: "Baraabar | Web Design & Digital Marketing in Bengaluru",
     description:
-      "AI video, ad films, UGC, product shoots and brand films built faster with AI and finished by real filmmakers.",
+      "Baraabar builds responsive websites and runs SEO, social media, email, lead generation and advertising campaigns in Bengaluru.",
     images: [defaultOgImage],
   },
   robots: {
@@ -72,7 +70,7 @@ export default function RootLayout({
   children: ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en-IN">
       <head>
         <Script
           async

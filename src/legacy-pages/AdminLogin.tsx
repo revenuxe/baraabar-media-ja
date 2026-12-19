@@ -21,7 +21,7 @@ const AdminLogin = () => {
     setError("");
 
     const { data, error: authError } = await supabase.auth.signInWithPassword({
-      email,
+      email: email.trim(),
       password,
     });
 
@@ -32,7 +32,7 @@ const AdminLogin = () => {
     }
 
     // Check if user has admin role
-    const { data: roleData } = await supabase
+    const { data: roleData, error: roleError } = await supabase
       .from("user_roles")
       .select("role")
       .eq("user_id", data.user.id)
@@ -41,7 +41,11 @@ const AdminLogin = () => {
 
     if (!roleData) {
       await supabase.auth.signOut();
-      setError("Access denied. Admin privileges required.");
+      setError(
+        roleError
+          ? "Unable to verify admin access. Please retry."
+          : "Access denied. Admin privileges required.",
+      );
       setLoading(false);
       return;
     }
@@ -52,8 +56,8 @@ const AdminLogin = () => {
   return (
     <>
       <SEOHead
-        title="Admin Login | Baraabar Creative Agency"
-        description="Admin login portal for Baraabar Creative Agency."
+        title="Admin Login | Baraabar"
+        description="Admin login portal for Baraabar."
         keywords="admin login"
         noIndex
       />
@@ -65,8 +69,8 @@ const AdminLogin = () => {
           className="w-full max-w-sm"
         >
           <div className="text-center mb-8">
-            <h1 className="text-3xl font-serif text-primary-foreground mb-2">
-              Admin Portal
+            <h1 className="text-3xl font-semibold text-primary-foreground mb-2">
+              Baraabar Admin
             </h1>
             <p className="text-primary-foreground/60 text-sm">
               Sign in to manage your leads
@@ -83,7 +87,7 @@ const AdminLogin = () => {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="admin@es.com"
+                  placeholder="admin@baraabar.com"
                   required
                   className="w-full px-4 py-3 rounded-xl border border-primary-foreground/20 bg-primary-foreground/10 text-primary-foreground text-sm placeholder:text-primary-foreground/40 focus:outline-none focus:ring-2 focus:ring-primary-foreground/30 transition-all"
                 />

@@ -1,356 +1,315 @@
-export interface ServiceDetail {
-  slug: string;
-  title: string;
-  shortDesc: string;
-  longDesc: string;
-  variant: "default" | "lime" | "orange";
-  keywords: string;
-  steps: { number: string; title: string; description: string }[];
-  deliverables: string[];
-  faqs: { q: string; a: string }[];
-  useCases: string[];
-}
-
-export const serviceDetails: Record<string, ServiceDetail> = {
-  "ai-video-production": {
-    slug: "ai-video-production",
-    title: "Cinematic AI Video Production",
-    shortDesc:
-      "AI-generated cinematic videos, ad reels and social cuts — concept to final master, in days, not months.",
+export const serviceList = [
+  {
+    slug: "seo",
+    first: "Search engine",
+    second: "optimization",
+    title: "Search engine optimization",
+    heading: "SEO Services",
+    benefit: "that bring customers to your site",
+    cta: "Get a free SEO audit",
+    brief: "your website address and the services you want to rank for",
+    shortDesc: "Help customers find you when they search for your services.",
     longDesc:
-      "Baraabar blends generative AI video models (Sora, Veo, Runway, Kling) with real cinematic craft to produce ads, brand films, explainers, talking-head avatars and viral social cuts. From script to a polished, broadcast-ready master, we deliver cinematic AI video production at a fraction of the cost and time of a traditional shoot — without compromising on storytelling, visual quality or brand consistency.",
-    variant: "default",
-    keywords:
-      "AI video production, AI video generation services, generative AI ads, Sora video agency, Runway video production, AI commercial maker, AI video agency India",
-    steps: [
-      { number: "01", title: "Brief & AI Concepting", description: "We translate your brand goals into AI-ready prompts, references and a creative direction deck." },
-      { number: "02", title: "Script & Storyboard", description: "AI-assisted script + frame-by-frame storyboard so every shot earns its place." },
-      { number: "03", title: "Generate & Direct", description: "We run multi-model generations (Sora, Veo, Runway, Kling) and curate the best takes." },
-      { number: "04", title: "Edit, Sound & Master", description: "Cinematic edit, color, AI VO, music and sound design — delivered in every aspect ratio you need." },
+      "We check how search engines crawl your site, match each page to a customer question and track the searches that lead to enquiries.",
+    keywords: [
+      "SEO Services",
+      "technical SEO audit",
+      "local SEO services",
+      "on-page SEO",
     ],
     deliverables: [
-      "Master 16:9 cinematic cut",
-      "9:16 Reels / Shorts / TikTok versions",
-      "1:1 feed cut + 6s and 15s ad variants",
-      "Source files + thumbnails",
+      {
+        title: "Technical SEO audit",
+        copy: "Identify blocked pages, broken links and slow mobile templates. You get a list of fixes in priority order.",
+      },
+      {
+        title: "Local SEO and keyword mapping",
+        copy: "Group searches by intent and assign each group to a service page, including local queries where location matters.",
+      },
+      {
+        title: "Search Console reports",
+        copy: "See which searches bring visitors and compare clicks with calls, bookings and form submissions.",
+      },
     ],
+    example: "Local appliance repair",
+    scenario:
+      "A search for “washing machine repair near me” should lead to a page with service areas, supported brands and a booking button. An audit checks whether Google can find that page and whether customers can use it.",
     faqs: [
-      { q: "How fast can you deliver an AI video?", a: "Most ad-length AI videos ship within 5–10 working days from approved script." },
-      { q: "Will it look on-brand?", a: "Yes — we lock style, palette and characters with reference frames and LoRA-style consistency techniques." },
-      { q: "Can I use it on TV / YouTube ads?", a: "Absolutely. We deliver broadcast and YouTube-ready masters in 4K." },
+      {
+        q: "Can you improve an existing site?",
+        a: "Yes. We start with indexing, speed and content issues before recommending any rebuild.",
+      },
+      {
+        q: "What does the free SEO audit cover?",
+        a: "We review public pages for technical issues, search intent and content gaps. Implementation and ongoing reporting are scoped separately.",
+      },
+      {
+        q: "Can you guarantee first place on Google?",
+        a: "No. We track visibility, relevant clicks and enquiries so you can judge progress without relying on a single ranking.",
+      },
     ],
-    useCases: ["Performance ads", "Brand films", "Product launch teasers", "Explainer videos", "Social reels at scale"],
+    related: "web-design",
   },
-  "product-photography": {
-    slug: "product-photography",
-    title: "Product Photography & Shoots",
-    shortDesc:
-      "Studio + lifestyle product photography that makes your e-commerce, ads and storefront convert.",
+  {
+    slug: "web-design",
+    first: "Web Design &",
+    second: "Web Development",
+    title: "Web Design & Web Development",
+    heading: "Web Design & Development",
+    benefit: "built around your customers",
+    cta: "Get a website quote",
+    brief: "your current site, the pages you need and your ideal launch date",
+    shortDesc: "Turn visits into bookings, purchases and conversations.",
     longDesc:
-      "From clean white-background catalog shots to scroll-stopping lifestyle imagery, our product photography service is built for D2C brands, marketplaces and ad campaigns. We handle everything — styling, lighting, props, retouching — and deliver Amazon-ready, Shopify-ready and ad-ready visuals that lift CTR and conversions.",
-    variant: "default",
-    keywords:
-      "product photography Bangalore, ecommerce product shoot, Amazon product photography, D2C product shoot, lifestyle product photography agency",
-    steps: [
-      { number: "01", title: "Shot List & Mood Board", description: "We align on angles, props, lifestyle scenarios and final use cases." },
-      { number: "02", title: "Studio / Location Shoot", description: "Full crew, lighting and styling — studio or on-location." },
-      { number: "03", title: "Retouching & Color", description: "Pixel-perfect retouching, shadow work and color matching to your brand." },
-      { number: "04", title: "Delivery & Variants", description: "Marketplace-ready, ad-ready and social-ready crops in every size." },
+      "We map the path from first visit to enquiry, prototype the mobile experience and build responsive pages with fast loading and clear calls to action.",
+    keywords: [
+      "Web Design & Development",
+      "website development company",
+      "responsive web design",
+      "ecommerce website development",
     ],
-    deliverables: ["White-background catalog images", "Lifestyle / in-use shots", "Hero banners + ad creatives", "All marketplace size variants"],
+    deliverables: [
+      {
+        title: "Wireframes and visual design",
+        copy: "Review a mobile prototype showing your navigation, core offer and primary action before development begins.",
+      },
+      {
+        title: "Responsive web design",
+        copy: "Get responsive layouts for your pages, from a simple service site to a product catalogue with checkout.",
+      },
+      {
+        title: "Form testing and launch",
+        copy: "We test links and forms on mobile and desktop, check redirects and verify that enquiries reach your inbox.",
+      },
+    ],
+    example: "Furniture shopping",
+    scenario:
+      "A shopper narrows the catalogue by room and size, checks dimensions on a product page and adds the right piece to their cart. Each step shapes the page layout.",
     faqs: [
-      { q: "Do you shoot at our location?", a: "Yes — we shoot at our studio or on location anywhere in India." },
-      { q: "Turnaround?", a: "Typically 7–14 days from shoot day, depending on volume." },
-      { q: "Can you do bulk catalog shoots?", a: "Yes, we handle 50–500+ SKUs efficiently." },
+      {
+        q: "Can I keep my domain?",
+        a: "Yes. We can connect your existing domain and map old URLs to the new pages.",
+      },
+      {
+        q: "How much does a website cost?",
+        a: "The quote depends on the number of distinct layouts, copy, integrations and features such as checkout. Send a page list or a reference site for an estimate.",
+      },
+      {
+        q: "Do you offer ecommerce website development?",
+        a: "Yes. We plan collections, product details, cart and checkout around your catalogue and the payment and shipping options you need.",
+      },
     ],
-    useCases: ["D2C product launches", "Amazon / Flipkart catalog", "Shopify storefronts", "Performance ad creatives", "Print & OOH"],
+    related: "seo",
   },
-  "ugc-content": {
-    slug: "ugc-content",
-    title: "UGC & Creator-Style Content",
-    shortDesc:
-      "Authentic creator and actor-led UGC built for Reels, Shorts and TikTok — designed to convert.",
+  {
+    slug: "social-media",
+    first: "Social Media",
+    second: "Marketing",
+    title: "Social Media Marketing",
+    heading: "Social Media Marketing",
+    benefit: "that starts conversations",
+    cta: "Plan my social content",
+    brief: "your social handles and the customers you want to reach",
+    shortDesc: "Give followers a reason to come back and start a conversation.",
     longDesc:
-      "We produce high-volume UGC-style ads featuring vetted creators and actors who match your audience. Native, raw, scroll-native — built for Meta, TikTok, YouTube Shorts and influencer campaigns. Perfect for D2C brands, apps and SaaS that need a constant stream of testable ad creatives.",
-    variant: "orange",
-    keywords:
-      "UGC agency India, UGC ads, creator content agency, TikTok ads UGC, Meta ads UGC creators, performance creative agency",
-    steps: [
-      { number: "01", title: "Brief & Creator Casting", description: "We cast 1–10 creators matching your audience demo and brand voice." },
-      { number: "02", title: "Hooks & Scripts", description: "We write 5–15 hooks per concept, optimized for the algorithm." },
-      { number: "03", title: "Shoot & Iterate", description: "Creators shoot raw, native, vertical content with multiple variations." },
-      { number: "04", title: "Edit & Captions", description: "Fast cuts, captions, B-roll and platform-native edits delivered weekly." },
+      "We turn customer questions into a publishing calendar, adapt each post for its channel and measure saves, replies and referral traffic.",
+    keywords: [
+      "Social Media Marketing",
+      "social media management",
+      "Instagram marketing",
+      "social media marketing agency",
     ],
-    deliverables: ["10–50 UGC ad variations / month", "Hooks, B-roll, talking heads", "9:16 Reels/Shorts/TikTok ready", "Captioned + raw versions"],
+    deliverables: [
+      {
+        title: "Social media management plan",
+        copy: "Review your profiles, recent posts and customer questions to decide where to focus.",
+      },
+      {
+        title: "Monthly content calendar",
+        copy: "Get a publishing calendar with post topics, formats, captions and calls to action for each channel.",
+      },
+      {
+        title: "Engagement reporting",
+        copy: "Compare saves, replies, website visits and qualified enquiries to choose the next set of topics.",
+      },
+    ],
+    example: "Interior design on Instagram",
+    scenario:
+      "A studio shares a before-and-after reel, follows up with a carousel on materials and invites readers to send their room dimensions for a consultation.",
     faqs: [
-      { q: "Do you provide the creators?", a: "Yes, fully vetted creators across age groups, languages and niches." },
-      { q: "Can we send our product?", a: "Yes — we handle logistics, briefing and shoot." },
-      { q: "Volume per month?", a: "Typical retainers deliver 20–50 ad variations per month." },
+      {
+        q: "Which channels should I use?",
+        a: "We choose channels based on where your customers research products and ask questions.",
+      },
+      {
+        q: "Does social media management include ads?",
+        a: "Organic publishing and paid campaigns have different budgets. We quote paid media separately if you need it.",
+      },
+      {
+        q: "How do I approve posts?",
+        a: "We share the calendar and draft captions for feedback before scheduling, so your team can check details and offers.",
+      },
     ],
-    useCases: ["Meta & TikTok performance ads", "App install campaigns", "Influencer-style brand content", "Testimonial reels"],
+    related: "ads-management",
   },
-  "ad-film-production": {
-    slug: "ad-film-production",
-    title: "Ad Film Production",
-    shortDesc:
-      "End-to-end ad film production — concept, direction, shoot, post — for brand and performance.",
+  {
+    slug: "email-marketing",
+    first: "Email",
+    second: "Marketing",
+    title: "Email Marketing",
+    heading: "Email Marketing Services",
+    benefit: "for repeat business",
+    cta: "Plan my email campaign",
+    brief:
+      "your email platform, list size and the action subscribers should take",
+    shortDesc: "Welcome new subscribers and bring customers back.",
     longDesc:
-      "From a 6-second performance hook to a 60-second hero film, we handle the entire ad film production pipeline: pre-production, casting, direction, cinematography, editing, color, sound and delivery. Whether you need a TVC, a YouTube pre-roll, an OTT spot or a digital brand film, our team executes with cinematic polish.",
-    variant: "default",
-    keywords:
-      "ad film production company, TVC production, commercial film production India, YouTube ad agency, performance ad film, brand film production",
-    steps: [
-      { number: "01", title: "Creative & Script", description: "Concept development, scripting and reference decks aligned to your KPIs." },
-      { number: "02", title: "Pre-production", description: "Casting, locations, art direction, shot list and full pre-production planning." },
-      { number: "03", title: "Direction & Shoot", description: "Director-led shoot with cinema-grade cameras, lighting and sound." },
-      { number: "04", title: "Edit, Color, Sound, VFX", description: "Polished edit, grade, mix, VFX and final master delivered in every cut-down." },
+      "We group subscribers by interest and build automated welcome, follow-up and return campaigns. We track clicks and orders for each sequence.",
+    keywords: [
+      "Email Marketing Services",
+      "email marketing automation",
+      "ecommerce email marketing",
+      "email campaign management",
     ],
-    deliverables: ["Hero ad film (30s/60s)", "Cut-downs (6s, 10s, 15s)", "All aspect ratios", "BTS reel + still frames"],
+    deliverables: [
+      {
+        title: "Audience segments",
+        copy: "Group subscribers by signup source, purchase history or interest so offers stay relevant.",
+      },
+      {
+        title: "Email templates",
+        copy: "Review mobile-friendly designs for newsletters, product launches and follow-up emails.",
+      },
+      {
+        title: "Email marketing automation",
+        copy: "Define the trigger, timing and exit rules for welcome, abandoned cart and repeat purchase emails.",
+      },
+    ],
+    example: "A first purchase",
+    scenario:
+      "A new subscriber receives a buying guide. Once they order, the welcome offer stops and a product care email takes its place.",
     faqs: [
-      { q: "Do you handle casting?", a: "Yes — actors, models, voice artists and creators." },
-      { q: "Where do you shoot?", a: "Across India — Bangalore, Mumbai, Delhi, Hyderabad and beyond." },
-      { q: "Timelines?", a: "3–6 weeks from brief to final master, depending on scope." },
+      {
+        q: "Do I need a mailing list?",
+        a: "You can start with a consent-based signup form and a welcome sequence.",
+      },
+      {
+        q: "Can you use our current email platform?",
+        a: "Share your platform and store setup. We check available integrations and automation features before proposing a migration.",
+      },
+      {
+        q: "How do you measure email sales?",
+        a: "We tag campaign links and compare visits, purchases and unsubscribes by audience segment and email sequence.",
+      },
     ],
-    useCases: ["TVCs & OTT spots", "YouTube hero campaigns", "Brand films", "Product launch films"],
+    related: "lead-generation",
   },
-  "brand-shoots": {
-    slug: "brand-shoots",
-    title: "Brand & Lifestyle Shoots",
-    shortDesc:
-      "Fashion, F&B, real estate and lifestyle brand shoots that elevate your visual identity.",
+  {
+    slug: "lead-generation",
+    first: "Lead",
+    second: "Generation",
+    title: "Lead Generation",
+    heading: "Lead Generation Services",
+    benefit: "for better sales conversations",
+    cta: "Plan my lead campaign",
+    brief:
+      "your ideal customer, sales area and what makes a lead worth calling",
+    shortDesc: "Connect interested visitors with your sales team.",
     longDesc:
-      "Premium brand shoots for fashion labels, real estate developers, restaurants and lifestyle brands. From look-books and editorial campaigns to property walkthroughs and menu shoots, we deliver imagery that makes your brand feel iconic and instantly recognizable.",
-    variant: "lime",
-    keywords:
-      "brand shoot agency, fashion photography Bangalore, real estate photography, restaurant food photography, lifestyle brand campaign",
-    steps: [
-      { number: "01", title: "Brand Discovery", description: "Deep dive into your brand voice, audience and visual references." },
-      { number: "02", title: "Creative Direction", description: "Mood board, styling, locations, casting and shot list." },
-      { number: "03", title: "Production Day", description: "Full crew — photographer, stylist, HMU, lighting, set." },
-      { number: "04", title: "Post & Delivery", description: "Retouching, color and final delivery in every format." },
+      "We design landing pages around one offer, ask the questions that qualify an enquiry and route responses into your sales workflow.",
+    keywords: [
+      "Lead Generation Services",
+      "B2B lead generation",
+      "landing page design",
+      "lead generation agency",
     ],
-    deliverables: ["Editorial look-book", "Campaign hero images", "Social grid + reels stills", "Web + print masters"],
+    deliverables: [
+      {
+        title: "Landing page design",
+        copy: "Give each campaign one offer, a clear reason to respond and a focused landing page.",
+      },
+      {
+        title: "Lead qualification form",
+        copy: "Ask only what your team needs to assess fit, such as location, project type and timing.",
+      },
+      {
+        title: "B2B lead routing",
+        copy: "Route each submission to the right person and record the source so sales can report what happened next.",
+      },
+    ],
+    example: "B2B demo requests",
+    scenario:
+      "A software buyer chooses a team size and a preferred demo time. The sales team receives those details alongside the campaign source and can track whether the demo becomes a sale.",
     faqs: [
-      { q: "Do you offer styling?", a: "Yes — full styling, HMU and art direction included." },
-      { q: "Real estate walkthroughs?", a: "Yes — stills, drone and walkthrough video." },
-      { q: "F&B / menu shoots?", a: "Yes, plated food, beverage and lifestyle restaurant imagery." },
+      {
+        q: "How do you measure lead quality?",
+        a: "We compare enquiries with booked calls and sales, broken down by source.",
+      },
+      {
+        q: "Do you provide lists of contacts?",
+        a: "Our campaign approach focuses on people who request information through your landing page or form.",
+      },
+      {
+        q: "Can enquiries go into our CRM?",
+        a: "Yes, subject to the integrations your CRM supports. We map fields and test a sample enquiry before launch.",
+      },
     ],
-    useCases: ["Fashion campaigns", "Real estate marketing", "Restaurant & cafe branding", "Hospitality & lifestyle"],
+    related: "ads-management",
   },
-  "performance-creative": {
-    slug: "performance-creative",
-    title: "Performance Creative & Ad Iteration",
-    shortDesc:
-      "High-converting performance ads built, tested and iterated weekly to scale ROAS on Meta, Google & TikTok.",
+  {
+    slug: "ads-management",
+    first: "Ads",
+    second: "Management",
+    title: "Ads Management",
+    heading: "Google Ads Management",
+    benefit: "focused on sales",
+    cta: "Request an ads review",
+    brief: "your offer, target locations and monthly advertising budget",
+    shortDesc: "See which campaigns turn ad spend into sales.",
     longDesc:
-      "We run a weekly performance-creative engine — concepts, hooks, statics, UGC, AI cuts and motion — designed to crush CPA and lift ROAS. Each week your account gets fresh, on-trend ad variants tested against winners, with creative reporting tied to actual ad performance. Built for D2C brands, mobile apps and SaaS scaling spend on Meta, Google, TikTok and YouTube.",
-    variant: "default",
-    keywords:
-      "performance creative agency, Meta ads creative, Facebook ad agency, TikTok ads creative, performance marketing video, ROAS optimization, scroll stopping ads, conversion-focused ad creative",
-    steps: [
-      { number: "01", title: "Audit & Hook Bank", description: "We audit current ads, build a library of 30+ tested hooks and angles per brand." },
-      { number: "02", title: "Weekly Concepts", description: "Fresh ad concepts every week — UGC, AI video, static, motion — mapped to funnel stage." },
-      { number: "03", title: "Test & Learn", description: "We work with your media buyer to launch, track winners and kill losers fast." },
-      { number: "04", title: "Scale Winners", description: "Top-performing ads get cut down, remixed and scaled into more variants." },
+      "We set up conversion tracking, test audiences and messages, then adjust bids using the cost of qualified leads or purchases.",
+    keywords: [
+      "Google Ads Management",
+      "PPC management services",
+      "Google Ads agency",
+      "paid search advertising",
     ],
-    deliverables: ["20–40 new ad variants / month", "Hook & angle bank", "Weekly creative reporting", "Winning ad cut-downs"],
+    deliverables: [
+      {
+        title: "Account and tracking audit",
+        copy: "Check campaign settings and confirm that purchase, call and form conversions are recorded correctly.",
+      },
+      {
+        title: "PPC campaign setup",
+        copy: "Group keywords by intent, write matching ads and exclude irrelevant search terms.",
+      },
+      {
+        title: "Budget and results review",
+        copy: "Review cost per qualified lead or sale alongside spend and decide which campaigns to expand or pause.",
+      },
+    ],
+    example: "A local repair campaign",
+    scenario:
+      "Someone searching for a fridge repair sees a local service ad. Searches for spare parts can be excluded if the business only handles service calls.",
     faqs: [
-      { q: "Do you also run the ads?", a: "We focus on creative — but partner closely with your in-house or agency media buyer." },
-      { q: "Which platforms?", a: "Meta, TikTok, YouTube, Google Demand Gen, Snap and Pinterest." },
-      { q: "Min commitment?", a: "Monthly retainer, 3-month minimum recommended for testing depth." },
+      {
+        q: "Is media spend included?",
+        a: "We separate the platform budget from management costs in the proposal.",
+      },
+      {
+        q: "Can you manage existing Google Ads campaigns?",
+        a: "Yes. We review account history, search terms and conversion tracking before suggesting changes to live campaigns.",
+      },
+      {
+        q: "How much should I spend on PPC?",
+        a: "Start with the value of a sale, your close rate and the locations you serve. We use those inputs to propose a test budget and review point.",
+      },
     ],
-    useCases: ["D2C brand scaling", "App install campaigns", "SaaS lead gen", "BFSI & fintech ads"],
+    related: "lead-generation",
   },
-  "motion-graphics": {
-    slug: "motion-graphics",
-    title: "Motion Graphics & 2D/3D Animation",
-    shortDesc:
-      "Explainer videos, motion graphics and 2D/3D animation that make complex ideas instantly clickable.",
-    longDesc:
-      "From a 30-second SaaS explainer to a 3D product reveal or a fully animated brand film, our motion graphics studio brings ideas to life. We handle scripting, storyboarding, character design, illustration, 3D modelling, animation, sound design and final delivery — perfect for product launches, app demos, fintech onboarding and brand storytelling.",
-    variant: "lime",
-    keywords:
-      "motion graphics studio, 2D animation agency, 3D animation India, explainer video production, SaaS explainer video, animated brand film, after effects studio Bangalore",
-    steps: [
-      { number: "01", title: "Script & Storyboard", description: "Tight script + frame-by-frame storyboard signed off before any animation begins." },
-      { number: "02", title: "Style Frames", description: "Illustration and look-dev frames so you see the visual world before production." },
-      { number: "03", title: "Animation & VO", description: "Full animation, voice-over recording, music and sound design." },
-      { number: "04", title: "Final Delivery", description: "Master video + cut-downs, social ratios, GIFs and source files." },
-    ],
-    deliverables: ["30s–90s explainer video", "Vertical & square cut-downs", "Animated GIFs / loops", "Source files (AE / Blender)"],
-    faqs: [
-      { q: "Do you do 3D?", a: "Yes — Blender, Cinema 4D and Houdini for product, abstract and character work." },
-      { q: "Turnaround?", a: "Typical 60s explainer in 3–5 weeks." },
-      { q: "Voice-over included?", a: "Yes — male/female, English & Indian languages." },
-    ],
-    useCases: ["SaaS explainers", "App demos", "Fintech onboarding", "Product launch reveals", "Brand films"],
-  },
-  "podcast-video": {
-    slug: "podcast-video",
-    title: "Podcast & Long-Form Video Production",
-    shortDesc:
-      "Multi-camera podcast production + cinematic long-form video with built-in clip strategy for social.",
-    longDesc:
-      "We produce podcasts and long-form videos that double as content engines — multi-camera shoot, broadcast-grade audio, cinematic lighting, plus a clipping team that turns each episode into 10–20 short-form clips for Reels, Shorts and TikTok. Perfect for founder-led brands, B2B thought leadership, agencies and creators.",
-    variant: "default",
-    keywords:
-      "podcast production company, podcast studio Bangalore, video podcast production, long form content agency, founder podcast, B2B podcast, podcast clip editing service",
-    steps: [
-      { number: "01", title: "Format & Setup", description: "We design the format, set, branding and content calendar." },
-      { number: "02", title: "Multi-Cam Shoot", description: "3–4 camera shoot, lavalier + shotgun mics, broadcast lighting." },
-      { number: "03", title: "Edit & Master", description: "Full episode edit, color, audio mix, intro/outro and chapters." },
-      { number: "04", title: "Clip Engine", description: "10–20 short clips per episode, captioned and optimized for each platform." },
-    ],
-    deliverables: ["Long-form episode (30–90 min)", "10–20 short clips / episode", "Audio podcast master", "Branded thumbnails"],
-    faqs: [
-      { q: "Do you have a studio?", a: "Yes — turnkey podcast studio in Bangalore, plus on-location setups." },
-      { q: "Can you ghost-host?", a: "We can produce, direct and even script — you focus on showing up." },
-      { q: "Distribution?", a: "We deliver — your team or ours can publish across YouTube, Spotify, Apple, Reels & Shorts." },
-    ],
-    useCases: ["Founder podcasts", "B2B thought leadership", "Creator interview shows", "Conference recap content"],
-  },
-  "ai-avatars": {
-    slug: "ai-avatars",
-    title: "AI Avatars & Synthetic Presenters",
-    shortDesc:
-      "Photoreal AI avatars and digital presenters for ads, training, sales and personalised video at scale.",
-    longDesc:
-      "Scale faceless or branded video without booking a studio. We build photoreal AI avatars and synthetic presenters using HeyGen, Synthesia, D-ID, ElevenLabs and custom-trained models — for sales videos, training content, multilingual campaigns, explainer videos and personalised video at scale. Lip-sync in 30+ languages and clones of your founder, host or actor on demand.",
-    variant: "default",
-    keywords:
-      "AI avatar agency, synthetic media production, HeyGen agency, Synthesia agency, AI presenter videos, digital twin avatar, multilingual video production AI, ElevenLabs voice cloning",
-    steps: [
-      { number: "01", title: "Avatar Selection / Build", description: "Choose a stock AI presenter or we build a custom digital twin from your footage." },
-      { number: "02", title: "Script & Voice", description: "AI-assisted scripts + voice cloning in your preferred language and tone." },
-      { number: "03", title: "Generate & Direct", description: "Multi-take generation, lip-sync QA and creative direction." },
-      { number: "04", title: "Edit & Localize", description: "Edit, B-roll, captions and multilingual versions ready to ship." },
-    ],
-    deliverables: ["Custom AI avatar / clone", "Multilingual video versions", "Captioned social cuts", "Reusable avatar library"],
-    faqs: [
-      { q: "Can you clone my founder?", a: "Yes — with consent, we build a high-fidelity digital twin." },
-      { q: "How many languages?", a: "30+ including English, Hindi, Spanish, Arabic, French, German, Portuguese." },
-      { q: "Is it ethical / disclosed?", a: "Yes — we follow consent + disclosure best practices for synthetic media." },
-    ],
-    useCases: ["Sales outreach video", "Training & L&D", "Multilingual ads", "Personalised onboarding", "Faceless YouTube channels"],
-  },
-  "ecommerce-video": {
-    slug: "ecommerce-video",
-    title: "E-commerce Product Video Ads",
-    shortDesc:
-      "High-converting product videos for Shopify, Amazon, Meta & TikTok — built to lift CTR and AOV.",
-    longDesc:
-      "We produce performance-grade product videos engineered for the platforms that sell — Shopify PDPs, Amazon Sponsored Brands, Meta Reels, TikTok Shop and Flipkart. From cinematic studio shoots to splash, slow-mo, stop-motion and AI-generated product visuals, we build creative that lifts CTR, conversion rate and AOV.</br>",
-    variant: "orange",
-    keywords:
-      "ecommerce video production, Shopify product video, Amazon product video, TikTok shop video, Meta ad video, D2C video ads, product demo video agency, splash photography India",
-    steps: [
-      { number: "01", title: "Sales Funnel Audit", description: "We map your funnel — top, middle, bottom — and design videos for each stage." },
-      { number: "02", title: "Concept & Shotlist", description: "Hooks, demos, before/after, splash, stop-motion — concepted per SKU." },
-      { number: "03", title: "Studio Shoot", description: "Cinema-grade rig, splash team, stylist, AI augmentation where it adds magic." },
-      { number: "04", title: "Edit & Variants", description: "PDP video, hero ad, 6s/15s cut-downs, vertical & square — captioned." },
-    ],
-    deliverables: ["Hero PDP video", "6s / 15s / 30s ad cut-downs", "All aspect ratios + captions", "Static frames & GIFs"],
-    faqs: [
-      { q: "Do you handle returns / shipping?", a: "Yes — pickup and return logistics for products across India." },
-      { q: "Will it lift conversions?", a: "Brands typically see 15–40% CTR uplift on tested winning creatives." },
-      { q: "Bulk SKU pricing?", a: "Yes — discounted rates for catalogs above 25 SKUs." },
-    ],
-    useCases: ["Shopify PDPs", "Amazon Sponsored Brand video", "Meta & TikTok product ads", "Quick commerce (Blinkit/Zepto)"],
-  },
-  "social-content": {
-    slug: "social-content",
-    title: "Social Media Content & Reels Production",
-    shortDesc:
-      "Monthly Reels, Shorts and TikTok content engines that keep your brand top-of-feed.",
-    longDesc:
-      "We run end-to-end social content production — monthly shoot days, content calendars, trend monitoring, scripting, shooting and editing — so your Instagram, YouTube Shorts, LinkedIn and TikTok always have fresh, on-trend content. Built for D2C, fashion, F&B, real estate, fintech and personal brands.",
-    variant: "default",
-    keywords:
-      "social media content agency, Instagram Reels production, YouTube Shorts agency, TikTok content production, monthly content retainer, brand content calendar, founder content agency",
-    steps: [
-      { number: "01", title: "Strategy & Calendar", description: "Audience, pillars and 30-day content calendar mapped to your goals." },
-      { number: "02", title: "Monthly Shoot Day", description: "One studio + location day producing 30–60 pieces of content per month." },
-      { number: "03", title: "Edit & Caption", description: "Trend-aware editing, captions, hashtags, hooks — ready to publish." },
-      { number: "04", title: "Publish & Iterate", description: "We publish (or hand off), track performance and refine month-over-month." },
-    ],
-    deliverables: ["30–60 Reels / Shorts / month", "Static carousels & posts", "Captions, hashtags & hooks", "Monthly performance report"],
-    faqs: [
-      { q: "Just shoot or full management?", a: "Both — production-only or full content + community management." },
-      { q: "Do you handle founder content?", a: "Yes — heavy specialty in founder-led + executive content." },
-      { q: "Min retainer?", a: "Monthly retainer, 3-month minimum." },
-    ],
-    useCases: ["D2C brand pages", "Founder personal branding", "Real estate marketing", "F&B & restaurants", "Coaches & creators"],
-  },
-  "scripts-storyboards": {
-    slug: "scripts-storyboards",
-    title: "AI Scriptwriting & Storyboarding",
-    shortDesc:
-      "AI-assisted scripts, shot planning and storyboards so every frame has a purpose.",
-    longDesc:
-      "Great content starts with a great script. We pair senior copy and creative directors with AI tooling to generate, refine and pressure-test scripts, hooks and storyboards — for ads, brand films, AI video, UGC and explainers. Faster ideation, sharper hooks, fewer reshoots.",
-    variant: "default",
-    keywords:
-      "AI scriptwriting agency, ad copywriting, storyboard service, ad concept development, video script writer India",
-    steps: [
-      { number: "01", title: "Discovery & Insight", description: "We understand your audience, offer, KPIs and brand voice." },
-      { number: "02", title: "Concepts & Hooks", description: "10+ hooks and 3+ concept routes per brief, AI-assisted, human-curated." },
-      { number: "03", title: "Script & Storyboard", description: "Final scripts with frame-by-frame storyboards, references and shot notes." },
-      { number: "04", title: "Iteration & Handover", description: "Two rounds of revisions, then production-ready handover." },
-    ],
-    deliverables: ["10+ hooks", "3+ concept routes", "Final shooting script", "Visual storyboard PDF"],
-    faqs: [
-      { q: "Can you just write scripts?", a: "Yes — script-only and storyboard-only engagements available." },
-      { q: "Languages?", a: "English, Hindi, Hinglish, Tamil, Telugu, Kannada and more." },
-      { q: "How many revisions?", a: "Two rounds included; additional rounds at small fee." },
-    ],
-    useCases: ["Ad scripts", "AI video prompts", "UGC briefs", "Brand film scripts", "Explainer videos"],
-  },
-};
-
-export const serviceSlugMap: Record<string, string> = {
-  "Cinematic AI Video Production": "ai-video-production",
-  "AI Video Generation": "ai-video-production",
-  "Product Photography & Shoots": "product-photography",
-  "Product Shoots": "product-photography",
-  "UGC & Creator-Style Content": "ugc-content",
-  "UGC-Style Shoots": "ugc-content",
-  "Ad Film Production": "ad-film-production",
-  "Brand & Lifestyle Shoots": "brand-shoots",
-  "Brand Shoots": "brand-shoots",
-  "AI Scriptwriting & Storyboarding": "scripts-storyboards",
-  "Scriptwriting & Storyboarding": "scripts-storyboards",
-  "Performance Creative & Ad Iteration": "performance-creative",
-  "Motion Graphics & 2D/3D Animation": "motion-graphics",
-  "Podcast & Long-Form Video Production": "podcast-video",
-  "AI Avatars & Synthetic Presenters": "ai-avatars",
-  "E-commerce Product Video Ads": "ecommerce-video",
-  "Social Media Content & Reels Production": "social-content",
-};
-
-export const serviceList = Object.values(serviceDetails);
-
-export interface ToolItem {
-  name: string;
-  category: string;
-  description: string;
-}
-
-export const toolsWeUse: ToolItem[] = [
-  { name: "Sora", category: "AI Video", description: "OpenAI's flagship text-to-video for cinematic ad cuts and brand films." },
-  { name: "Veo 3", category: "AI Video", description: "Google DeepMind's high-fidelity video model with native audio generation." },
-  { name: "Runway Gen-4", category: "AI Video", description: "Production-grade AI video, motion brush and director-style camera control." },
-  { name: "Kling AI", category: "AI Video", description: "Long-form, ultra-realistic AI video for product, lifestyle and human action shots." },
-  { name: "Seedance", category: "AI Video", description: "ByteDance's text-and-image-to-video model for fast, social-native AI cuts." },
-  { name: "Luma Dream Machine", category: "AI Video", description: "Cinematic camera moves, ray-traced realism for AI b-roll and product reveals." },
-  { name: "Pika 2.0", category: "AI Video", description: "Fast iteration, lip-sync and stylized AI video for social and ads." },
-  { name: "Midjourney", category: "AI Image", description: "Reference frames, style frames and key art generation." },
-  { name: "Flux & Ideogram", category: "AI Image", description: "Photo-real product imagery, typography-aware ad statics and key visuals." },
-  { name: "HeyGen & Synthesia", category: "AI Avatars", description: "Photoreal AI presenters and digital twins for sales, training and ads." },
-  { name: "ElevenLabs", category: "AI Voice", description: "Voice cloning and multilingual VO in 30+ languages." },
-  { name: "Suno & Udio", category: "AI Music", description: "Custom AI scoring, jingles and sound beds for brand films." },
-  { name: "Adobe Premiere & After Effects", category: "Post Production", description: "Industry-standard edit, motion graphics and finishing pipeline." },
-  { name: "DaVinci Resolve", category: "Color & Finishing", description: "Cinema-grade color grading, HDR delivery and broadcast mastering." },
-  { name: "Blender & Cinema 4D", category: "3D Animation", description: "3D product, character and abstract animation for premium brand work." },
-  { name: "ARRI, RED & Sony Cinema Cameras", category: "Cinematography", description: "Hollywood-grade cinema cameras for our on-set ad film and brand shoots." },
 ];
-
+export type ServiceDetail = (typeof serviceList)[number];
+export const serviceDetails: Record<string, ServiceDetail> = Object.assign(
+  Object.create(null),
+  Object.fromEntries(serviceList.map((item) => [item.slug, item])),
+);

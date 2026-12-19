@@ -126,9 +126,9 @@ export default async function BlogDetailPage({ params }: BlogDetailProps) {
     description: post.seoDescription || post.excerpt,
     datePublished: post.publishedAt,
     dateModified: post.updatedAt || post.publishedAt,
-    image: post.coverImage ? [post.coverImage] : [absoluteUrl("/baraabar-logo.webp")],
+    image: [absoluteUrl(post.coverImage || "/baraabar-logo.webp")],
     author: {
-      "@type": "Person",
+      "@type": post.author?.name && !post.author.name.startsWith("Baraabar") ? "Person" : "Organization",
       name: post.author?.name || siteName,
     },
     publisher: {
@@ -176,7 +176,7 @@ export default async function BlogDetailPage({ params }: BlogDetailProps) {
               {post.excerpt}
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3 text-sm text-primary-foreground/70">
-              <span>{post.author?.name || "Baraabar Creative Agency Team"}</span>
+              <span>{post.author?.name || "Baraabar Team"}</span>
               {post.author?.role && (
                 <>
                   <span className="h-1 w-1 rounded-full bg-accent" />

@@ -4,21 +4,11 @@ import Contact from "@/legacy-pages/Contact";
 import { breadcrumbSchema, createSeoMetadata, webPageSchema } from "@/lib/seo";
 
 export const metadata: Metadata = createSeoMetadata({
-  title: "Contact Baraabar | Creative Agency in Bengaluru",
+  title: "Contact Our Bengaluru Team",
   description:
-    "Brief Baraabar on your next AI video, ad film, UGC, product shoot, motion graphics or brand campaign. Bengaluru-based creative agency. We respond within 24 hours.",
+    "Request a website quote or a free SEO audit from Baraabar. Share your goals online or contact our Bengaluru team by phone, email or WhatsApp.",
   path: "/contact",
-  keywords: [
-    "contact Baraabar Creative Agency",
-    "creative agency Bengaluru contact",
-    "hire video production company Bengaluru",
-    "ad film production company Bangalore",
-    "UGC agency India",
-    "product shoot studio",
-    "brand shoot",
-    "AI media company contact",
-    "get a quote video production",
-  ],
+  keywords: ["web design Bengaluru", "SEO", "digital marketing Bengaluru"],
 });
 
 export default function ContactPage() {
@@ -28,9 +18,9 @@ export default function ContactPage() {
         data={[
           webPageSchema({
             type: "ContactPage",
-            name: "Contact Baraabar Creative Agency",
+            name: "Contact Baraabar",
             description:
-              "Contact Baraabar for AI video production, ad films, UGC, product shoots, brand shoots and performance creative.",
+              "Request a website quote or a free SEO audit from Baraabar. Share your goals online or contact our Bengaluru team by phone, email or WhatsApp.",
             path: "/contact",
           }),
           breadcrumbSchema([

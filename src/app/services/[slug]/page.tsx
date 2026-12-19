@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import JsonLd from "@/components/JsonLd";
 import ServiceDetailPage from "@/legacy-pages/ServiceDetailPage";
 import { serviceDetails } from "@/data/serviceDetails";
@@ -29,15 +29,21 @@ export async function generateMetadata({
 
   if (!detail) {
     return {
-      title: "Service Not Found | Baraabar Creative Agency",
+      title: "Service Not Found | Baraabar",
     };
   }
 
   return createSeoMetadata({
-    title: `${detail.title} Agency in Bengaluru | Baraabar`,
-    description: detail.shortDesc,
+    title: `${detail.heading} in Bengaluru`,
+    description:
+      detail.heading +
+      " from Baraabar. " +
+      detail.shortDesc +
+      " " +
+      detail.cta +
+      ".",
     path: `/services/${detail.slug}`,
-    keywords: detail.keywords.split(",").map((keyword) => keyword.trim()),
+    keywords: detail.keywords,
   });
 }
 
@@ -49,6 +55,21 @@ export default async function ServiceRoutePage({
   const { slug } = await params;
 
   if (!serviceDetails[slug]) {
+    const retired = [
+      "ai-video-production",
+      "product-photography",
+      "ugc-content",
+      "ad-film-production",
+      "brand-shoots",
+      "performance-creative",
+      "motion-graphics",
+      "podcast-video",
+      "ai-avatars",
+      "ecommerce-video",
+      "social-content",
+      "scripts-storyboards",
+    ];
+    if (retired.includes(slug)) redirect("/services");
     notFound();
   }
 
@@ -59,8 +80,14 @@ export default async function ServiceRoutePage({
       <JsonLd
         data={[
           webPageSchema({
-            name: detail.title,
-            description: detail.shortDesc,
+            name: detail.heading,
+            description:
+              detail.heading +
+              " from Baraabar. " +
+              detail.shortDesc +
+              " " +
+              detail.cta +
+              ".",
             path: `/services/${detail.slug}`,
           }),
           breadcrumbSchema([
