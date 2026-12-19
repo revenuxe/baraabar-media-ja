@@ -114,12 +114,27 @@ const ContactForm = ({
       return;
     }
 
-    window.gtag?.("event", "conversion", {
-      send_to: "AW-18430311742/B44dCOXrhM0dEL76oNRE",
+    const navigateToThankYou = () => window.location.assign("/thank-you");
+    if (!window.gtag) {
+      navigateToThankYou();
+      return;
+    }
+
+    let navigated = false;
+    const finishNavigation = () => {
+      if (navigated) return;
+      navigated = true;
+      navigateToThankYou();
+    };
+
+    window.gtag("event", "conversion", {
+      send_to: "AW-18430311742/57C9CI6HjNAdEL76oNRE",
       value: 1.0,
       currency: "INR",
+      event_callback: finishNavigation,
+      event_timeout: 2000,
     });
-    window.location.assign("/thank-you");
+    window.setTimeout(finishNavigation, 2500);
   };
 
   const inputClass =
