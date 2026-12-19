@@ -51,6 +51,16 @@ const projects = [
     "zapiboo.com",
     "Party planners can explore themed decorations and balloon designs for birthdays and special occasions.",
   ],
+  [
+    "GK Earth Works",
+    "www.gkearthworks.com",
+    "Contractors can review excavation and demolition projects, request a quote or call the team for urgent site work.",
+  ],
+  [
+    "DexoHomes",
+    "www.dexohomes.com",
+    "Homeowners can estimate interior design costs by room and property size before booking a design consultation.",
+  ],
 ] as const;
 
 export default function ProjectsSection() {
@@ -66,12 +76,12 @@ export default function ProjectsSection() {
         </h2>
         <p>
           Explore the websites we’ve built for businesses in design, home
-          services, resale, travel and events.
+          services, construction, resale, travel and events.
         </p>
       </div>
       <ol className="grid gap-x-6 gap-y-8 md:grid-cols-2 xl:grid-cols-3">
         {projects.map(([name, domain, description], index) => {
-          const asset = "/projects/" + domain.split(".")[0];
+          const asset = "/projects/" + domain.replace(/^www\./, "").split(".")[0];
           return (
             <li
               key={name}
@@ -88,7 +98,7 @@ export default function ProjectsSection() {
                   loading="lazy"
                   className={"max-w-[68%] w-auto max-h-14 object-contain object-left " +
                     (name === "Numunix" ? "invert hue-rotate-180" : "")}
-                  style={{width: name === "Laptap" ? 168 : name === "EverySpaces" ? 126 : 140}}
+                  style={{height: name === "GK Earth Works" || name === "DexoHomes" ? 56 : undefined, width: name === "Laptap" ? 168 : name === "EverySpaces" ? 126 : 140}}
                 />
               </div>
 

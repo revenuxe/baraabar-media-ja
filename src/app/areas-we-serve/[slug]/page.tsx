@@ -29,9 +29,9 @@ function getPage(slug: string) {
   const area = place === page.city ? place : place + ", " + page.city;
   const title = item.heading + " in " + area;
   const path = directoryPath + "/" + slug;
-  const [example, challenge, solution] = localBriefs[slug];
+  const [example, challenge, solution, check] = localBriefs[slug];
   const description =
-    title + ". " + item.shortDesc + " Explore " + example.toLowerCase() + ".";
+    title + ". " + solution;
   return {
     group,
     item,
@@ -42,6 +42,7 @@ function getPage(slug: string) {
     example,
     challenge,
     solution,
+    check,
     description,
   };
 }
@@ -63,6 +64,7 @@ export default async function LocalService({ params }: Props) {
     example,
     challenge,
     solution,
+    check,
     description,
   } = getPage(slug);
   const crumbs = [
@@ -117,8 +119,7 @@ export default async function LocalService({ params }: Props) {
                 {item.heading} in <mark>{place}</mark>
               </h1>
               <p className="my-6 max-w-lg text-lg text-slate-700">
-                {item.shortDesc} Our Bengaluru team works with businesses in{" "}
-                {area} and offers remote consultations.
+                {challenge}
               </p>
               <a className="action" href="#contact-form">
                 {item.cta} ↗
@@ -128,30 +129,29 @@ export default async function LocalService({ params }: Props) {
               <ServiceArt slug={item.slug} />
             </div>
           </section>
-          <section className="panel">
-            <span className="text-accent">Project example · {place}</span>
+          <section className="panel mb-10">
+            <span className="text-accent">Example brief · {place}</span>
             <h2 className="text-3xl mt-3">{example}</h2>
-            <p>{challenge}</p>
             <p>{solution}</p>
+            <h3 className="mt-5 text-xl">How to test it</h3>
+            <p>{check}</p>
+            <Link className="inline-block mt-5 underline underline-offset-4" href={"/services/" + item.slug}>
+              What’s included in {item.heading} ↗
+            </Link>
           </section>
-          <section className="my-12">
-            <div className="intro">
-              <h2>
-                <mark>What’s included</mark>
-              </h2>
-              <Link className="underline" href={"/services/" + item.slug}>
-                Explore {item.heading} ↗
-              </Link>
-            </div>
-            <div className="grid md:grid-cols-3 gap-5">
-              {item.deliverables.map((d) => (
-                <article className="project-card rounded-2xl p-5" key={d.title}>
-                  <h3 className="text-xl">{d.title}</h3>
-                  <p className="mt-3 text-slate-700">{d.copy}</p>
-                </article>
-              ))}
-            </div>
-          </section>
+          {slug === group.citySlug && (
+            <section className="mb-10">
+              <h2 className="text-2xl mb-5">Website examples by neighbourhood</h2>
+              <div className="grid sm:grid-cols-2 gap-4">
+                {group.places.filter(p => p.slug !== slug).map(p => (
+                  <Link className="project-card rounded-2xl p-5" key={p.slug} href={directoryPath + "/" + p.slug}>
+                    <strong>{p.label} ↗</strong>
+                    <span className="block text-slate-700">{localBriefs[p.slug][0]}</span>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
           <h2 className="text-2xl">More services in {group.city}</h2>
           <div className="flex flex-wrap gap-4 mt-4">
             {[group.places[0], ...group.campaigns]

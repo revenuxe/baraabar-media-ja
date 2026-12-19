@@ -309,6 +309,10 @@ const ContactForm = ({
             </div>
 
             <div className="pt-3">
+              <p className="mb-3 text-sm">
+                We use these details to respond to your enquiry. See our{" "}
+                <a href="/privacy-policy" className="underline" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.
+              </p>
               <button
                 type="submit"
                 disabled={submitting}

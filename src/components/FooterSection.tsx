@@ -115,10 +115,14 @@ export default function FooterSection() {
           <Link href={directoryPath}>All cities &amp; areas we serve ↗</Link>
         </div>
       </nav>
-      <div className="flex flex-wrap gap-5 pt-6">
-        <span className="mr-auto">© 2026 Baraabar</span>
-        <Link href="/terms-and-conditions">Terms & Conditions ↗</Link>
-        <Link href="/privacy-policy">Privacy Policy ↗</Link>
+      <div className="flex items-center justify-between whitespace-nowrap gap-2 pt-4 pb-20 text-[13px] sm:gap-5 sm:text-sm">
+        <span className="sm:mr-auto">© 2026 Baraabar</span>
+        <Link className="py-3" href="/terms-and-conditions" aria-label="Terms and Conditions">
+          Terms<span className="hidden min-[440px]:inline"> &amp; Conditions</span><span className="hidden sm:inline"> ↗</span>
+        </Link>
+        <Link className="py-3" href="/privacy-policy" aria-label="Privacy Policy">
+          Privacy<span className="hidden min-[360px]:inline"> Policy</span><span className="hidden sm:inline"> ↗</span>
+        </Link>
       </div>
       <WhatsAppButton />
     </footer>
